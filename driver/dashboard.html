@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard | EcoPoblacion</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8f3;
+            color: #294635;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 76px;
+            padding: 15px 6%;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 3px 18px rgba(30,70,40,.06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h2 {
+            margin: 0;
+            color: #245c3a;
+            font-size: 21px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #2f8055;
+            padding: 11px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .25s;
+        }
+
+        .logout:hover {
+            background: #205b3c;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN */
+
+        main {
+            max-width: 1350px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            padding: 38px 42px;
+            margin-bottom: 28px;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #174d32, #39805a);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(30,80,48,.12);
+        }
+
+        .welcome::after {
+            content: "🌿";
+            position: absolute;
+            right: 55px;
+            top: -28px;
+            font-size: 155px;
+            opacity: .12;
+            transform: rotate(-20deg);
+            pointer-events: none;
+        }
+
+        .dashboard-label {
+            color: #d4f0d2;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+            display: block;
+        }
+
+        .welcome h1 {
+            position: relative;
+            z-index: 1;
+            font-size: 32px;
+            margin: 0 0 12px;
+        }
+
+        .welcome h1 span {
+            color: #d4f0d2;
+        }
+
+        .welcome p {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            max-width: 600px;
+            font-size: 14px;
+            color: rgba(255,255,255,.85);
+            line-height: 1.8;
+        }
+
+        /* DASHBOARD GRID */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: start;
+        }
+
+        .card {
+            min-width: 0;
+            background: white;
+            padding: 25px;
+            border-radius: 17px;
+            border: 1px solid #e8eee6;
+            box-shadow: 0 5px 20px rgba(30,70,40,.045);
+            transition: .3s ease;
+            animation: fadeUp .6s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(30,70,40,.08);
+        }
+
+        .card h3 {
+            color: #245c3a;
+            margin: 0 0 20px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #edf1eb;
+        }
+
+        
+        /* DRIVER PROFILE */
+
+        .profile {
+            padding: 27px;
+            align-self: start;
+            height: fit-content;
+            background: linear-gradient(145deg, #ffffff, #fbfefb);
+            border: 1px solid #dce9dc;
+            border-radius: 19px;
+            box-shadow: 0 8px 25px rgba(35, 83, 48, 0.09);
+            transition: all .3s ease;
+        }
+
+        .profile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(35, 83, 48, 0.13);
+        }
+
+        .profile-heading {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            margin: 5px 0 24px;
+        }
+
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #e4f5e3, #b9dfbd);
+            border: 3px solid white;
+            outline: 2px solid #c9e4cb;
+            box-shadow: 0 5px 14px rgba(43, 105, 60, 0.15);
+            font-size: 34px;
+            transition: .3s ease;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.08) rotate(4deg);
+        }
+
+        .profile-heading h4 {
+            margin: 0 0 7px;
+            color: #245c3a;
+            font-size: 17px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-heading p {
+            margin: 0;
+            color: #849188;
+            font-size: 12px;
+        }
+
+        .profile-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 21px;
+        }
+
+        .profile-detail {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 15px;
+            background: #f5f9f4;
+            border: 1px solid #e8f0e6;
+            border-radius: 11px;
+            transition: .25s ease;
+        }
+
+        .profile-detail:hover {
+            background: #edf6ec;
+            border-color: #d2e6d1;
+        }
+
+        .profile-detail span:first-child {
+            color: #849188;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .profile-detail span:last-child {
+            color: #31543d;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border: 1px solid #d6ead6;
+            border-radius: 25px;
+            background: #eaf5e9;
+            color: #34764b;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #3caa63;
+            box-shadow: 0 0 0 3px rgba(60, 170, 99, 0.13);
+        }
+
+
+        /* GENERAL INFO */
+
+        .info {
+            color: #718071;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* COLLECTION SCHEDULES */
+
+        .schedule-card {
+            grid-column: 1 / -1;
+        }
+
+        .schedule-description {
+            color: #849188;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: -7px 0 20px;
+        }
+
+        #driverSchedules {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        #driverSchedules > div {
+            min-width: 0;
+            padding: 18px;
+            background: #f7faf6;
+            border: 1px solid #e8eee6 !important;
+            border-radius: 13px;
+            transition: .25s ease;
+            animation: fadeUp .5s ease;
+        }
+
+        #driverSchedules > div:hover {
+            background: #edf6ed;
+            border-color: #c9dfca !important;
+            transform: translateY(-4px);
+            box-shadow: 0 7px 17px rgba(30,70,40,.07);
+        }
+
+        #driverSchedules h4 {
+            color: #2f8055 !important;
+            font-size: 15px;
+            margin: 0 0 13px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid #e4ece1;
+        }
+
+        #driverSchedules p {
+            margin: 7px 0;
+            font-size: 12px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        /* ANNOUNCEMENTS */
+
+        #driverAnnouncements > div {
+            padding: 14px 0;
+            border-bottom: 1px solid #edf1eb !important;
+        }
+
+        #driverAnnouncements > div:first-child {
+            padding-top: 0;
+        }
+
+        #driverAnnouncements > div:last-child {
+            border-bottom: none !important;
+            padding-bottom: 0;
+        }
+
+        #driverAnnouncements h4 {
+            color: #2f8055 !important;
+            font-size: 14px;
+            margin: 0 0 8px;
+        }
+
+        #driverAnnouncements p {
+            margin: 5px 0;
+            font-size: 12px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        #driverAnnouncements small {
+            display: block;
+            color: #91a096;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        /* GPS TRACKING */
+
+        #gpsStatus {
+            background: #f1f7ef;
+            border: 1px solid #e2eddf;
+            padding: 16px;
+            border-radius: 11px;
+            color: #55735e;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0 0 18px;
+        }
+
+        .gps-description {
+            color: #849188;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .gps-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 19px;
+            border-radius: 9px;
+            background: #2f8055;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #205b3c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 13px rgba(32,91,60,.15);
+        }
+
+        button:disabled {
+            background: #b8c8ba;
+            cursor: not-allowed;
+            opacity: .7;
+        }
+
+        #stopTracking {
+            background: #a94c4c;
+        }
+
+        #stopTracking:hover:not(:disabled) {
+            background: #873838;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #91a096;
+            font-size: 11px;
+            margin-top: 45px;
+            border-top: 1px solid #e8eee6;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            #driverSchedules {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 750px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            main {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            
+        .card {
+            min-width: 0;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid #e1ebe0;
+            box-shadow: 0 7px 23px rgba(30, 70, 40, .065);
+            transition: .3s ease;
+            animation: fadeUp .6s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #cbd ecc;
+            box-shadow: 0 13px 30px rgba(30, 70, 40, .11);
+        }
+
+
+            .schedule-card {
+                grid-column: auto;
+            }
+
+            .welcome {
+                padding: 28px 23px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .welcome::after {
+                right: 5px;
+                font-size: 100px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            #driverSchedules {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            header h2 {
+                font-size: 16px;
+            }
+
+            .logout {
+                padding: 9px 13px;
+                font-size: 11px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .welcome {
+                padding: 25px 20px;
+            }
+
+            .profile-detail {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .profile-detail span:last-child {
+                text-align: left;
+            }
+
+            .gps-buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>🌿 EcoPoblacion | Driver</h2>
+        <a href="../php/logout.php" class="logout">Logout ↗</a>
+    </header>
+
+    <main>
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+            <span class="dashboard-label">
+                DRIVER DASHBOARD
+            </span>
+
+            <h1>
+                Welcome, <span id="driverName">Driver</span>!
+            </h1>
+
+            <p>
+                Manage your collection information and keep the
+                community informed through your EcoPoblacion dashboard.
+            </p>
+        </section>
+
+        <section class="cards">
+
+            <!-- DRIVER PROFILE -->
+
+            <div class="card profile">
+
+                <h3>👤 Driver Profile</h3>
+
+                <div class="profile-heading">
+                    <div class="profile-avatar">👨‍✈️</div>
+
+                    <div>
+                        <h4 id="profileName">Loading...</h4>
+                        <p>EcoPoblacion Driver</p>
+                    </div>
+                </div>
+
+                <div class="profile-details">
+
+                    <div class="profile-detail">
+                        <span>Email Address</span>
+                        <span id="profileEmail">Loading...</span>
+                    </div>
+
+                    <div class="profile-detail">
+                        <span>Account Role</span>
+                        <span>Driver</span>
+                    </div>
+
+                </div>
+
+                <span class="status">
+                    <span class="status-dot"></span>
+                    Account Active
+                </span>
+
+            </div>
+
+            <!-- COLLECTION SCHEDULES -->
+
+            <div class="card schedule-card">
+                <h3>🚛 Collection Schedules</h3>
+
+                <p class="schedule-description">
+                    Weekly waste collection assignments for all zones.
+                </p>
+
+                <div id="driverSchedules">
+                    <p class="info">Loading collection schedules...</p>
+                </div>
+            </div>
+
+            <!-- GPS TRACKING -->
+
+            <div class="card">
+                <h3>📍 Live Truck Location</h3>
+
+                <p class="gps-description">
+                    Start GPS tracking to share your current truck location
+                    with the community.
+                </p>
+
+                <p id="gpsStatus">
+                    GPS tracking is currently stopped.
+                </p>
+
+                <div class="gps-buttons">
+                    <button id="startTracking">
+                        ▶ Start GPS Tracking
+                    </button>
+
+                    <button id="stopTracking" disabled>
+                        ■ Stop GPS Tracking
+                    </button>
+                </div>
+            </div>
+
+            <!-- ANNOUNCEMENTS -->
+
+            <div class="card">
+                <h3>📢 Community Updates</h3>
+
+                <div id="driverAnnouncements">
+                    <p class="info">Loading announcements...</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 EcoPoblacion | Working together for a cleaner community.
+    </footer>
+
+    <script>
+        async function loadDriverAnnouncements() {
+            const container = document.getElementById("driverAnnouncements");
+
+            try {
+                const response = await fetch("../php/announcements.php");
+                const result = await response.json();
+
+                if (!result.success) {
+                    container.textContent = "Unable to load announcements.";
+                    return;
+                }
+
+                if (result.announcements.length === 0) {
+                    container.textContent = "No announcements available yet.";
+                    return;
+                }
+
+                container.innerHTML = "";
+
+                result.announcements.forEach(announcement => {
+                    const item = document.createElement("div");
+
+                    const title = document.createElement("h4");
+                    title.textContent = announcement.title;
+
+                    const content = document.createElement("p");
+                    content.textContent = announcement.content;
+                    content.className = "info";
+
+                    const date = document.createElement("small");
+                    date.textContent = "Published: " +
+                        (announcement.published_at || announcement.created_at || "Date unavailable");
+
+                    item.appendChild(title);
+                    item.appendChild(content);
+                    item.appendChild(date);
+
+                    container.appendChild(item);
+                });
+
+            } catch (error) {
+                console.error("Announcement error:", error);
+                container.textContent = "Unable to connect to announcements.";
+            }
+        }
+
+        async function loadDriverSchedules() {
+            const container = document.getElementById("driverSchedules");
+
+            try {
+                const response = await fetch("../php/public_schedules.php");
+                const result = await response.json();
+
+                if (!result.success) {
+                    container.textContent = "Unable to load schedules.";
+                    return;
+                }
+
+                if (result.schedules.length === 0) {
+                    container.textContent = "No collection schedules available yet.";
+                    return;
+                }
+
+                container.innerHTML = "";
+
+                result.schedules.forEach(schedule => {
+                    const item = document.createElement("div");
+
+                    const title = document.createElement("h4");
+                    title.textContent = schedule.area;
+
+                    const details = document.createElement("p");
+                    details.className = "info";
+
+                    details.textContent =
+                        "Waste Type: " + schedule.waste_type +
+                        "\nCollection Day(s): " + (schedule.collection_days || "No Collection Day") +
+                        "\nTime: " + (schedule.collection_time || "Not set") +
+                        " - " + (schedule.collection_end_time || "Not set");
+
+                    details.style.whiteSpace = "pre-line";
+
+                    const notes = document.createElement("p");
+                    notes.className = "info";
+
+                    notes.textContent = schedule.notes
+                        ? "Notes: " + schedule.notes
+                        : "No additional notes.";
+
+                    item.appendChild(title);
+                    item.appendChild(details);
+                    item.appendChild(notes);
+
+                    container.appendChild(item);
+                });
+
+            } catch (error) {
+                console.error("Schedule loading error:", error);
+                container.textContent = "Unable to connect to collection schedules.";
+            }
+        }
+
+        let gpsWatchId = null;
+
+        const startButton = document.getElementById("startTracking");
+        const stopButton = document.getElementById("stopTracking");
+        const gpsStatus = document.getElementById("gpsStatus");
+
+        // Start GPS tracking
+        startButton.addEventListener("click", function () {
+
+            if (!navigator.geolocation) {
+                gpsStatus.textContent = "GPS is not supported by this browser.";
+                return;
+            }
+
+            gpsStatus.textContent = "Requesting GPS permission...";
+
+            gpsWatchId = navigator.geolocation.watchPosition(
+
+                async function (position) {
+
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    try {
+                        const response = await fetch("../php/tracking.php", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                latitude: latitude,
+                                longitude: longitude
+                            })
+                        });
+
+                        const result = await response.json();
+
+                        if (result.success) {
+                            gpsStatus.textContent =
+                                "GPS tracking is active. Your location is being shared.";
+                        } else {
+                            gpsStatus.textContent = result.message;
+                        }
+
+                    } catch (error) {
+                        console.error(error);
+                        gpsStatus.textContent = "Unable to send GPS location.";
+                    }
+                },
+
+                function (error) {
+                    gpsStatus.textContent =
+                        "GPS error: " + error.message;
+
+                    if (gpsWatchId !== null) {
+                        navigator.geolocation.clearWatch(gpsWatchId);
+                        gpsWatchId = null;
+                    }
+
+                    startButton.disabled = false;
+                    stopButton.disabled = true;
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    maximumAge: 5000,
+                    timeout: 15000
+                }
+            );
+
+            startButton.disabled = true;
+            stopButton.disabled = false;
+        });
+
+        // Stop GPS tracking
+        stopButton.addEventListener("click", function () {
+
+            if (gpsWatchId !== null) {
+                navigator.geolocation.clearWatch(gpsWatchId);
+                gpsWatchId = null;
+            }
+
+            gpsStatus.textContent = "GPS tracking is stopped.";
+
+            startButton.disabled = false;
+            stopButton.disabled = true;
+        });
+
+        // Load driver profile
+        async function loadDriverProfile() {
+            try {
+                const response = await fetch("../php/session.php");
+                const result = await response.json();
+
+                if (
+                    !result.success ||
+                    !result.user ||
+                    result.user.role !== "driver"
+                ) {
+                    window.location.href = "../login.html";
+                    return;
+                }
+
+                document.getElementById("driverName").textContent =
+                    result.user.full_name;
+
+                document.getElementById("profileName").textContent =
+                    result.user.full_name;
+
+                document.getElementById("profileEmail").textContent =
+                    result.user.email;
+
+            } catch (error) {
+                console.error("Unable to load driver profile:", error);
+                window.location.href = "../login.html";
+            }
+        }
+
+        loadDriverProfile();
+        loadDriverAnnouncements();
+        loadDriverSchedules();
+    </script>
+
+</body>
+</html>

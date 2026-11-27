@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Report | EcoPoblacion</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f0f5ee;
+            font-family: Arial, sans-serif;
+            color: #344b3a;
+        }
+
+        /* NAVIGATION */
+
+        .topbar {
+            position: relative;
+            z-index: 10;
+            background: #174b2e;
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 3px solid #48a766;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 21px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .brand-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 39px;
+            height: 39px;
+            background: rgba(255,255,255,.14);
+            border-radius: 11px;
+            font-size: 23px;
+        }
+
+        .topbar nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .topbar nav a {
+            color: rgba(255,255,255,.88);
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .topbar nav a:hover {
+            color: white;
+            background: rgba(255,255,255,.14);
+        }
+
+        .topbar nav a.active {
+            color: white;
+            background: rgba(255,255,255,.17);
+        }
+
+        /* MAIN CONTAINER */
+
+        .page-container {
+            max-width: 1150px;
+            min-height: calc(100vh - 180px);
+            margin: 0 auto;
+            padding: 40px 25px 30px;
+        }
+
+        /* PAGE HEADER */
+
+        .page-heading {
+            position: relative;
+            overflow: hidden;
+            padding: 38px 35px;
+            margin-bottom: 30px;
+            border-radius: 21px;
+            background: linear-gradient(115deg, #176b3b, #239653, #43ad69);
+            box-shadow: 0 10px 27px rgba(23, 107, 59, .17);
+            animation: fadeUp .6s ease;
+        }
+
+        .page-heading::before,
+        .page-heading::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            pointer-events: none;
+        }
+
+        .page-heading::before {
+            width: 220px;
+            height: 220px;
+            top: -110px;
+            right: -40px;
+        }
+
+        .page-heading::after {
+            width: 150px;
+            height: 150px;
+            bottom: -100px;
+            right: 190px;
+        }
+
+        .heading-icon {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            margin-bottom: 18px;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 18px;
+            font-size: 33px;
+            transition: .3s ease;
+        }
+
+        .page-heading:hover .heading-icon {
+            transform: rotate(-8deg) scale(1.08);
+        }
+
+        .heading-label {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            padding: 7px 13px;
+            margin-bottom: 12px;
+            color: white;
+            background: rgba(255,255,255,.13);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            position: relative;
+            z-index: 1;
+            color: white;
+            font-size: 30px;
+            margin: 0 0 11px;
+        }
+
+        .page-heading p {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            color: rgba(255,255,255,.9);
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* CONTENT GRID */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(280px, .8fr);
+            gap: 23px;
+            align-items: start;
+        }
+
+        /* PANELS */
+
+        .panel {
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+            padding: 27px;
+            border-radius: 18px;
+            border: 1px solid #dfe9dc;
+            box-shadow: 0 7px 22px rgba(34, 75, 43, .06);
+            margin-bottom: 22px;
+            transition: .3s ease;
+            animation: fadeUp .6s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 12px 28px rgba(34, 75, 43, .10);
+            transform: translateY(-2px);
+        }
+
+        .panel h2 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #174b2e;
+            font-size: 19px;
+            margin: 0 0 22px;
+        }
+
+        .panel-heading-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            background: #e7f3e6;
+            border-radius: 11px;
+            font-size: 19px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #385b42;
+            font-weight: bold;
+            margin-bottom: 9px;
+            font-size: 13px;
+        }
+
+        .required {
+            color: #dc5a5a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            display: block;
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce6d9;
+            border-radius: 11px;
+            font-size: 13px;
+            font-family: inherit;
+            color: #385641;
+            background: #f9fbf8;
+            transition: all .25s ease;
+        }
+
+        .form-group input:hover,
+        .form-group select:hover,
+        .form-group textarea:hover {
+            border-color: #b7d1b5;
+            background: #ffffff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #39945a;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(57, 148, 90, .11);
+        }
+
+        .form-group textarea {
+            min-height: 135px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .form-group input[type="file"] {
+            padding: 11px;
+            cursor: pointer;
+        }
+
+        .form-group input[type="file"]::file-selector-button {
+            padding: 9px 13px;
+            margin-right: 12px;
+            border: none;
+            border-radius: 7px;
+            color: #287448;
+            background: #e4f1e3;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .form-group input[type="file"]::file-selector-button:hover {
+            background: #d3e9d2;
+        }
+
+        .help-text {
+            color: #89968a;
+            font-size: 11px;
+            line-height: 1.6;
+            margin: 8px 0 0;
+        }
+
+        /* MESSAGE */
+
+        .message {
+            display: none;
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 19px;
+            font-size: 13px;
+            line-height: 1.6;
+            border: 1px solid transparent;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            border: none;
+            padding: 16px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #176b3b, #35a65e);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(23, 107, 59, .20);
+            transition: all .3s ease;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #12552f, #238c4c);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(23, 107, 59, .28);
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+        }
+
+        /* INFORMATION CARD */
+
+        .info-card {
+            background: linear-gradient(120deg, #edf6eb, #f5faf2);
+            border: 1px solid #d5e7d1;
+            border-left: 4px solid #43a765;
+            padding: 19px;
+            border-radius: 12px;
+            line-height: 1.7;
+            font-size: 13px;
+            color: #607560;
+        }
+
+        .info-card h3 {
+            margin: 0 0 12px;
+            color: #245b3b;
+            font-size: 15px;
+        }
+
+        .info-card ul {
+            padding-left: 19px;
+            margin: 0;
+        }
+
+        .info-card li {
+            padding: 5px 0;
+        }
+
+        /* REPORT HISTORY */
+
+        .history-description {
+            font-size: 13px;
+            color: #829084;
+            line-height: 1.7;
+            margin: -8px 0 17px;
+        }
+
+        .report-status {
+            background: #f7faf5;
+            padding: 17px;
+            border: 1px solid #e2ebdf;
+            border-radius: 12px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #647566;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            transition: .25s ease;
+        }
+
+        .report-status:hover {
+            background: #f0f7ed;
+            border-color: #c8ddc4;
+            transform: translateY(-2px);
+        }
+
+        .report-status strong {
+            display: block;
+            color: #245b3b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .report-status p {
+            margin: 6px 0;
+        }
+
+        .report-status small {
+            display: block;
+            color: #89968a;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        .report-status a {
+            display: inline-block;
+            margin-top: 9px;
+            color: #287448;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .report-status a:hover {
+            text-decoration: underline;
+        }
+
+        /* BOTTOM BACK BUTTON */
+
+        .back-button-container {
+            display: flex;
+            justify-content: flex-end;
+            margin: 32px 0 15px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            padding: 16px 28px;
+            background: linear-gradient(135deg, #176b3b, #35a65e);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            border-radius: 13px;
+            border: 1px solid rgba(255,255,255,.2);
+            box-shadow: 0 7px 19px rgba(23, 107, 59, .25);
+            transition: all .3s ease;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, #12552f, #238c4c);
+            transform: translateY(-5px);
+            box-shadow: 0 13px 27px rgba(23, 107, 59, .35);
+        }
+
+        .back-button .arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 27px;
+            height: 27px;
+            background: rgba(255,255,255,.18);
+            border-radius: 8px;
+            font-size: 19px;
+            transition: transform .3s ease;
+        }
+
+        .back-button:hover .arrow {
+            transform: translateX(-5px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 24px 15px;
+            color: rgba(255,255,255,.8);
+            background: #174b2e;
+            border-top: 3px solid #48a766;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .topbar {
+                padding: 15px 5%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-container {
+                padding: 25px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar nav {
+                width: 100%;
+                gap: 5px;
+            }
+
+            .topbar nav a {
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+
+            .page-heading {
+                padding: 30px 22px;
+                border-radius: 17px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .panel {
+                padding: 22px 18px;
+            }
+
+            .back-button-container {
+                justify-content: stretch;
+            }
+
+            .back-button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <span class="brand-icon">♻</span>
+            <span>EcoPoblacion</span>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="../pages/schedule.html">Schedule</a>
+            <a href="../pages/truck-map.html">Truck Tracking</a>
+            <a href="profile.php">My Profile</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </nav>
+
+    </header>
+
+    <main class="page-container">
+
+        <!-- PAGE HEADER -->
+
+        <header class="page-heading">
+
+            <div class="heading-icon">📝</div>
+
+            <span class="heading-label">Resident Community Services</span>
+
+            <h1>Report a Waste Concern</h1>
+
+            <p>
+                Help keep our community clean. Submit a report if you notice
+                an uncollected garbage problem, illegal dumping, overflowing
+                trash bins, or other waste-related concerns in your area.
+            </p>
+
+        </header>
+
+        <div class="content-grid">
+
+            <!-- REPORT FORM -->
+
+            <section class="panel">
+
+                <h2>
+                    <span class="panel-heading-icon">📋</span>
+                    Submit a New Report
+                </h2>
+
+                <div id="reportMessage" class="message"></div>
+
+                <form id="reportForm" enctype="multipart/form-data">
+
+                    <div class="form-group">
+                        <label for="reportType">
+                            Report Category <span class="required">*</span>
+                        </label>
+
+                        <select id="reportType" name="report_type" required>
+                            <option value="">Select a category</option>
+                            <option value="Uncollected Garbage">Uncollected Garbage</option>
+                            <option value="Illegal Dumping">Illegal Dumping</option>
+                            <option value="Overflowing Trash Bin">Overflowing Trash Bin</option>
+                            <option value="Missed Collection">Missed Collection</option>
+                            <option value="Other Waste Concern">Other Waste Concern</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">
+                            Location of the Problem <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="Example: Near the barangay hall, Poblacion"
+                            maxlength="255"
+                            required
+                        >
+
+                        <p class="help-text">
+                            Provide a specific location so the concerned team
+                            can identify the problem.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">
+                            Description <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Describe the waste problem and provide helpful details..."
+                            required
+                        ></textarea>
+
+                        <p class="help-text">
+                            Include details such as the type of waste,
+                            approximate quantity, and how long the problem
+                            has been present.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photo">Upload Photo (Optional)</label>
+
+                        <input
+                            type="file"
+                            id="photo"
+                            name="photo"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <p class="help-text">
+                            Accepted formats: JPG, PNG, or WEBP.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>➤</span>
+                        Submit Report
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- INFORMATION AND REPORT HISTORY -->
+
+            <aside>
+
+                <!-- REPORTING TIPS -->
+
+                <section class="panel">
+
+                    <h2>
+                        <span class="panel-heading-icon">📌</span>
+                        Before You Submit
+                    </h2>
+
+                    <div class="info-card">
+
+                        <h3>Helpful Reporting Tips</h3>
+
+                        <ul>
+                            <li>Choose the correct report category.</li>
+                            <li>Provide a clear and accurate location.</li>
+                            <li>Describe the problem properly.</li>
+                            <li>Add a photo if available.</li>
+                            <li>Review your information before submitting.</li>
+                        </ul>
+
+                    </div>
+
+                </section>
+
+                <!-- REPORT HISTORY -->
+
+                <section class="panel">
+
+                    <h2>
+                        <span class="panel-heading-icon">📂</span>
+                        My Report History
+                    </h2>
+
+                    <p class="history-description">
+                        Track your submitted reports and check their
+                        latest status here.
+                    </p>
+
+                    <div id="reportsList">
+                        <div class="report-status">
+                            Your report history will appear here after
+                            connecting to the database.
+                        </div>
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+        <!-- BOTTOM RIGHT BUTTON -->
+
+        <div class="back-button-container">
+            <a href="dashboard.html" class="back-button">
+                <span class="arrow">←</span>
+                Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 EcoPoblacion | Building a Cleaner Community Together 🌿
+    </footer>
+
+    <script>
+
+    // Check resident session
+    fetch("../php/session.php")
+        .then(response => response.json())
+        .then(result => {
+            if (!result.success || !result.user || result.user.role !== "resident") {
+                window.location.href = "../login.html";
+            } else {
+                loadReports();
+            }
+        })
+        .catch(() => {
+            window.location.href = "../login.html";
+        });
+
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", function(event) {
+        event.preventDefault();
+
+        fetch("../php/logout.php", {
+            method: "POST"
+        }).then(() => {
+            window.location.href = "../login.html";
+        });
+    });
+
+
+    // Submit a new report
+    document.getElementById("reportForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const form = this;
+        const message = document.getElementById("reportMessage");
+        const button = form.querySelector(".submit-btn");
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+
+        try {
+            const response = await fetch("../php/reports.php", {
+                method: "POST",
+                body: new FormData(form)
+            });
+
+            const result = await response.json();
+
+            message.style.display = "block";
+            message.style.background = result.success ? "#e5f5e8" : "#fde8e8";
+            message.style.color = result.success ? "#245b3b" : "#a12626";
+            message.style.borderColor = result.success ? "#c5e5cb" : "#f1caca";
+            message.textContent = result.message;
+
+            if (result.success) {
+                form.reset();
+                loadReports();
+            }
+
+        } catch (error) {
+            message.style.display = "block";
+            message.style.background = "#fde8e8";
+            message.style.color = "#a12626";
+            message.style.borderColor = "#f1caca";
+            message.textContent = "Something went wrong. Please try again.";
+        }
+
+        button.disabled = false;
+        button.innerHTML = "<span>➤</span> Submit Report";
+    });
+
+
+    // Load report history from database
+    async function loadReports() {
+
+        const reportsList = document.getElementById("reportsList");
+
+        try {
+            const response = await fetch("../php/reports.php");
+            const result = await response.json();
+
+            if (!result.success) {
+                reportsList.textContent = "Unable to load reports.";
+                return;
+            }
+
+            if (result.reports.length === 0) {
+                reportsList.innerHTML = `
+                    <div class="report-status">
+                        You have not submitted any reports yet.
+                    </div>
+                `;
+                return;
+            }
+
+            reportsList.innerHTML = "";
+
+            result.reports.forEach(report => {
+
+                const card = document.createElement("div");
+                card.className = "report-status";
+
+                const title = document.createElement("strong");
+                title.textContent = report.report_type;
+
+                const location = document.createElement("p");
+                location.textContent = "📍 " + report.location;
+
+                const description = document.createElement("p");
+                description.textContent = report.description;
+
+                const status = document.createElement("p");
+                status.textContent = "Status: " + report.status.replace("_", " ").toUpperCase();
+
+                const date = document.createElement("small");
+                date.textContent = "Submitted: " + report.created_at;
+
+                card.append(title, location, description, status, date);
+
+                if (report.photo) {
+                    const photo = document.createElement("a");
+                    photo.href = "../" + report.photo;
+                    photo.target = "_blank";
+                    photo.textContent = "View uploaded photo";
+                    photo.rel = "noopener noreferrer";
+                    card.appendChild(photo);
+                }
+
+                if (report.admin_remarks) {
+                    const remarks = document.createElement("p");
+                    remarks.textContent = "Admin remarks: " + report.admin_remarks;
+                    card.appendChild(remarks);
+                }
+
+                reportsList.appendChild(card);
+            });
+
+        } catch (error) {
+            reportsList.textContent = "Unable to connect to the report server.";
+        }
+    }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPoblacion | Cleaner Community</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f6f9f5;
+            color: #294635;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            min-height: 75px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            background: white;
+            box-shadow: 0 3px 18px rgba(30, 70, 40, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #244b35;
+            font-size: 21px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eaf5e9;
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        .green {
+            color: #39805a;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #64756a;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            position: relative;
+            transition: .25s;
+            white-space: nowrap;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 0;
+            height: 2px;
+            background: #39805a;
+            transition: .25s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2f8055;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .login-btn {
+            background: #2f8055;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .25s;
+            white-space: nowrap;
+        }
+
+        .login-btn:hover {
+            background: #205b3c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(32,91,60,.2);
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 590px;
+            padding: 90px 9%;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 50px;
+            overflow: hidden;
+            background: linear-gradient(120deg, #edf6eb, #f8fbf6);
+        }
+
+        .hero-content {
+            animation: slideUp .8s ease;
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 30px;
+            background: #e0f0df;
+            color: #34754e;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            color: #244b35;
+            font-size: clamp(40px, 5vw, 61px);
+            line-height: 1.13;
+            letter-spacing: -2px;
+            margin: 0 0 22px;
+        }
+
+        .hero h1 span {
+            color: #39805a;
+        }
+
+        .hero-content > p {
+            max-width: 510px;
+            color: #708077;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 22px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .primary-btn {
+            color: white;
+            background: #2f8055;
+        }
+
+        .primary-btn:hover {
+            background: #205b3c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(32,91,60,.18);
+        }
+
+        .secondary-btn {
+            color: #34754e;
+            background: white;
+            border: 1px solid #d8e8d8;
+        }
+
+        .secondary-btn:hover {
+            border-color: #39805a;
+            transform: translateY(-3px);
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            min-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .eco-circle {
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #c8e7c5, #8fc99a);
+            box-shadow: 0 25px 60px rgba(48,111,67,.15);
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .eco-circle::before {
+            content: "";
+            position: absolute;
+            inset: -22px;
+            border: 2px dashed #9acb9e;
+            border-radius: 50%;
+            animation: rotate 25s linear infinite;
+        }
+
+        .eco-circle span {
+            font-size: 145px;
+            filter: drop-shadow(0 12px 10px rgba(30,70,40,.15));
+        }
+
+        .floating-card {
+            position: absolute;
+            right: -5px;
+            bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 17px 21px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 12px 35px rgba(30,70,40,.12);
+            animation: float 4s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .floating-card > span {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eaf5e9;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .floating-card strong {
+            display: block;
+            color: #244b35;
+            font-size: 13px;
+        }
+
+        .floating-card small {
+            display: block;
+            margin-top: 5px;
+            color: #849188;
+            font-size: 11px;
+        }
+
+        /* FEATURES */
+
+        .section {
+            padding: 90px 9%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .small-title {
+            color: #39805a;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            color: #244b35;
+            font-size: 34px;
+            margin: 13px 0;
+        }
+
+        .section-heading p {
+            color: #849188;
+            font-size: 14px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            min-height: 255px;
+            padding: 28px 23px;
+            background: white;
+            border: 1px solid #edf1eb;
+            border-radius: 17px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(30,70,40,.035);
+            transition: .3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-9px);
+            border-color: #c8e4ca;
+            box-shadow: 0 17px 35px rgba(30,70,40,.09);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #edf6eb;
+            border-radius: 15px;
+            font-size: 27px;
+            margin-bottom: 22px;
+            transition: .3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .feature-card h3 {
+            color: #294b36;
+            font-size: 16px;
+            margin: 0 0 12px;
+        }
+
+        .feature-card p {
+            color: #829087;
+            font-size: 12px;
+            line-height: 1.8;
+            min-height: 45px;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: #39805a;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 13px;
+        }
+
+        /* COMMUNITY BANNER */
+
+        .community-banner {
+            margin: 15px 9% 85px;
+            padding: 55px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            background: linear-gradient(115deg, #1d5738, #39805a);
+            border-radius: 22px;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .community-banner::after {
+            content: "🌿";
+            position: absolute;
+            right: 28%;
+            top: -35px;
+            font-size: 150px;
+            opacity: .09;
+            transform: rotate(-20deg);
+        }
+
+        .community-banner > div,
+        .community-banner > a {
+            position: relative;
+            z-index: 1;
+        }
+
+        .community-banner .small-title {
+            color: #c5e7c6;
+        }
+
+        .community-banner h2 {
+            font-size: 27px;
+            margin: 14px 0;
+        }
+
+        .community-banner p {
+            color: rgba(255,255,255,.78);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .light-btn {
+            flex-shrink: 0;
+            padding: 14px 23px;
+            background: white;
+            color: #286442;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .light-btn:hover {
+            background: #e9f4e9;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 45px 20px 25px;
+            background: #173d2b;
+            color: white;
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .footer p {
+            color: #c3d5c7;
+            font-size: 13px;
+        }
+
+        .footer small {
+            display: block;
+            color: #91aa98;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-13px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .navbar {
+                padding: 15px 4%;
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                padding: 10px 0;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 65px 7%;
+            }
+
+            .hero-content > p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                min-height: 340px;
+            }
+
+            .eco-circle {
+                width: 240px;
+                height: 240px;
+            }
+
+            .eco-circle span {
+                font-size: 110px;
+            }
+
+            .floating-card {
+                right: 5%;
+            }
+
+            .community-banner {
+                margin-left: 5%;
+                margin-right: 5%;
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .logo {
+                font-size: 19px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .hero-content > p {
+                font-size: 13px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons a {
+                width: 100%;
+            }
+
+            .section {
+                padding: 65px 6%;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                min-height: auto;
+            }
+
+            .community-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 32px 25px;
+                margin-bottom: 55px;
+            }
+
+            .community-banner h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">♻</span>
+            <span>Eco<span class="green">Poblacion</span></span>
+        </a>
+
+            <nav class="nav-links">
+                <a href="login.html" class="active">Home</a>
+                <a href="login.html">Collection Schedule</a>
+                <a href="login.html">Truck Tracking</a>
+                <a href="login.html">Segregation Guide</a>
+                <a href="login.html">Announcements</a>
+            </nav>
+
+        <a href="login.html" class="login-btn">Login</a>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="tagline">
+                    🌿 A cleaner Poblacion starts with you
+                </span>
+
+                <h1>
+                    Cleaner Community,<br>
+                    <span>Greener Future.</span>
+                </h1>
+
+                <p>
+                    Let's work together to keep our community clean.
+                    Check collection schedules, track waste collection
+                    trucks, and learn proper waste segregation.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="pages/schedule.html" class="primary-btn">
+                        View Collection Schedule →
+                    </a>
+
+                    <a href="pages/segregation.html" class="secondary-btn">
+                        Explore Waste Guide
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="eco-circle">
+                    <span>🌳</span>
+                </div>
+
+                <div class="floating-card">
+                    <span>🌎</span>
+                    <div>
+                        <strong>Go Green!</strong>
+                        <small>Every action matters.</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+<section class="features section">
+
+    <div class="section-heading">
+        <span class="small-title">WHAT YOU CAN DO</span>
+        <h2>Explore EcoPoblacion</h2>
+        <p>
+            Everything you need to help maintain a cleaner community.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🗓️</div>
+            <h3>Collection Schedule</h3>
+            <p>
+                View waste collection schedules and stay informed.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🚛</div>
+            <h3>Truck Tracking</h3>
+            <p>
+                Check the latest available location of the collection truck.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">♻️</div>
+            <h3>Waste Segregation</h3>
+            <p>
+                Learn how to separate biodegradable, recyclable,
+                and residual waste.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📢</div>
+            <h3>Announcements</h3>
+            <p>
+                Read the latest community waste management updates.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+        <section class="community-banner">
+
+            <div>
+                <span class="small-title">
+                    OUR COMMUNITY, OUR RESPONSIBILITY
+                </span>
+
+                <h2>Small actions make a cleaner tomorrow.</h2>
+
+                <p>
+                    Practice proper waste disposal and help keep
+                    Poblacion beautiful.
+                </p>
+            </div>
+
+            <a href="pages/about.html" class="light-btn">
+                About EcoPoblacion →
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <a href="index.html" class="footer-logo">
+            ♻ EcoPoblacion
+        </a>
+
+        <p>
+            Working together for a cleaner and greener community.
+        </p>
+
+        <small>
+            © 2026 EcoPoblacion. Community Waste Management Website.
+        </small>
+
+    </footer>
+
+</body>
+</html>

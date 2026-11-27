@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | EcoPoblacion</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f3f7f2;
+            font-family: Arial, sans-serif;
+        }
+
+        .register-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 1150px;
+            min-height: 700px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(25, 65, 40, 0.10);
+            animation: fadeIn 0.7s ease;
+        }
+
+        /* LEFT WELCOME PANEL */
+
+        .welcome-panel {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 55px;
+            color: white;
+            background: linear-gradient(145deg, #174d32, #2f8055, #55a66b);
+        }
+
+        .welcome-panel::before,
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+        }
+
+        .welcome-panel::before {
+            width: 330px;
+            height: 330px;
+            right: -130px;
+            top: -100px;
+        }
+
+        .welcome-panel::after {
+            width: 250px;
+            height: 250px;
+            left: -100px;
+            bottom: -90px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 65px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.16);
+            border-radius: 14px;
+            font-size: 27px;
+        }
+
+        .welcome-content h1 {
+            font-size: 43px;
+            line-height: 1.2;
+            margin: 0 0 20px;
+        }
+
+        .welcome-content p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.85);
+            max-width: 390px;
+        }
+
+        .welcome-illustration {
+            margin-top: 45px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .eco-circle {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 37px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 22px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .eco-circle:nth-child(2) {
+            animation-delay: .5s;
+        }
+
+        .eco-circle:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .welcome-bottom {
+            margin-top: 50px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* RIGHT REGISTER PANEL */
+
+        .register-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 45px 55px;
+        }
+
+        .register-heading {
+            margin-bottom: 25px;
+        }
+
+        .register-heading .small-title {
+            color: #39805a;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .register-heading h2 {
+            color: #244b35;
+            font-size: 31px;
+            margin: 10px 0;
+        }
+
+        .register-heading p {
+            color: #849188;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .auth-note {
+            background: #edf6ed;
+            border-left: 4px solid #39805a;
+            padding: 13px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #476b50;
+            margin-bottom: 22px;
+        }
+
+        .register-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            min-width: 0;
+            margin: 0;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #405548;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce7dd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+            background: #fbfdfb;
+            transition: .25s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #39805a;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(57,128,90,0.10);
+        }
+
+        .auth-submit {
+            grid-column: 1 / -1;
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 10px;
+            background: #2f8055;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .auth-submit:hover {
+            background: #205b3c;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(32,91,60,0.2);
+        }
+
+        .auth-message {
+            grid-column: 1 / -1;
+            margin: 0;
+        }
+
+        .auth-footer {
+            text-align: center;
+            font-size: 13px;
+            color: #849188;
+            margin-top: 24px;
+        }
+
+        .auth-footer a {
+            color: #2f8055;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 12px;
+            color: #849188;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #2f8055;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .register-page {
+                padding: 20px;
+            }
+
+            .register-container {
+                grid-template-columns: 1fr;
+                max-width: 550px;
+            }
+
+            .welcome-panel {
+                padding: 35px;
+                min-height: 300px;
+            }
+
+            .brand {
+                margin-bottom: 30px;
+            }
+
+            .welcome-content h1 {
+                font-size: 32px;
+            }
+
+            .welcome-illustration {
+                margin-top: 25px;
+            }
+
+            .welcome-bottom {
+                margin-top: 25px;
+            }
+
+            .register-panel {
+                padding: 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-page {
+                padding: 10px;
+            }
+
+            .welcome-panel,
+            .register-panel {
+                padding: 25px 20px;
+            }
+
+            .register-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full,
+            .auth-submit,
+            .auth-message {
+                grid-column: 1;
+            }
+
+            .welcome-content h1 {
+                font-size: 28px;
+            }
+
+            .register-heading h2 {
+                font-size: 26px;
+            }
+
+            .eco-circle {
+                width: 60px;
+                height: 60px;
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="register-page">
+
+        <div class="register-container">
+
+            <!-- LEFT WELCOME PANEL -->
+            <section class="welcome-panel">
+
+                <div class="welcome-content">
+
+                    <div class="brand">
+                        <div class="brand-icon">♻</div>
+                        <span>EcoPoblacion</span>
+                    </div>
+
+                    <h1>Be Part of a Greener Community.</h1>
+
+                    <p>
+                        Join EcoPoblacion and take part in keeping our
+                        community clean, organized, and environmentally
+                        friendly. Together, every small action makes
+                        a difference.
+                    </p>
+
+                    <div class="welcome-illustration">
+                        <div class="eco-circle">🌱</div>
+                        <div class="eco-circle">♻️</div>
+                        <div class="eco-circle">🌿</div>
+                    </div>
+
+                    <div class="welcome-bottom">
+                        Creating a cleaner and healthier tomorrow.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RIGHT REGISTER FORM -->
+            <section class="register-panel">
+
+                <div class="register-heading">
+                    <span class="small-title">Join our community</span>
+                    <h2>Create Account</h2>
+                    <p>
+                        Fill in your details below to register
+                        as an EcoPoblacion resident.
+                    </p>
+                </div>
+
+                <div class="auth-note">
+                    <strong>Resident Registration Only</strong><br>
+                    Administrator and driver accounts are created
+                    through authorized administration.
+                </div>
+
+                <form id="registerForm" class="register-form">
+
+                    <div class="form-group full">
+                        <label for="fullname">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullname"
+                            name="fullname"
+                            placeholder="Enter your full name"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="phone">Contact Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your contact number"
+                            maxlength="20"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirm password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        Create My Account →
+                    </button>
+
+                    <p id="registerMessage" class="auth-message"></p>
+
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account?
+                    <a href="login.html">Sign In</a>
+                </div>
+
+                <a href="index.html" class="back-home">
+                    ← Return to homepage
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

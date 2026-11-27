@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Segregation Guide | EcoPoblacion</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f0f5ee;
+            color: #344b3a;
+            font-family: Arial, sans-serif;
+        }
+
+        /* MAIN CONTAINER */
+
+        .guide-container {
+            max-width: 1150px;
+            min-height: calc(100vh - 180px);
+            margin: 0 auto;
+            padding: 45px 25px 30px;
+        }
+
+        /* PAGE HEADER */
+
+        .guide-header {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 45px 30px;
+            margin-bottom: 35px;
+            border-radius: 22px;
+            background: linear-gradient(115deg, #176b3b, #239653, #43ad69);
+            box-shadow: 0 12px 28px rgba(23, 107, 59, .18);
+            animation: fadeUp .6s ease;
+        }
+
+        .guide-header::before,
+        .guide-header::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            pointer-events: none;
+        }
+
+        .guide-header::before {
+            width: 230px;
+            height: 230px;
+            top: -110px;
+            right: -50px;
+        }
+
+        .guide-header::after {
+            width: 180px;
+            height: 180px;
+            bottom: -110px;
+            left: -35px;
+        }
+
+        .header-icon {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            background: rgba(255,255,255,.17);
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 22px;
+            font-size: 39px;
+            transition: .3s ease;
+        }
+
+        .guide-header:hover .header-icon {
+            transform: rotate(10deg) scale(1.08);
+        }
+
+        .guide-header h1 {
+            position: relative;
+            z-index: 1;
+            color: #ffffff;
+            font-size: 32px;
+            margin: 0 0 13px;
+            font-weight: 800;
+        }
+
+        .guide-header p {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            margin: 0 auto;
+            color: rgba(255,255,255,.9);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .header-label {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            margin-bottom: 13px;
+            padding: 7px 14px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 30px;
+            color: #ffffff;
+            background: rgba(255,255,255,.12);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* INTRODUCTION */
+
+        .section-intro {
+            margin-bottom: 22px;
+        }
+
+        .section-intro h2 {
+            color: #174b2e;
+            font-size: 21px;
+            margin: 0 0 8px;
+        }
+
+        .section-intro p {
+            color: #7a897b;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* WASTE GRID */
+
+        .waste-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        /* WASTE CARDS */
+
+        .waste-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 27px;
+            border: 1px solid #dfe9dc;
+            box-shadow: 0 7px 20px rgba(34, 75, 43, .06);
+            transition: all .35s ease;
+            animation: fadeUp .7s ease both;
+        }
+
+        .waste-card:nth-child(2) {
+            animation-delay: .12s;
+        }
+
+        .waste-card:nth-child(3) {
+            animation-delay: .24s;
+        }
+
+        .waste-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--category-color);
+        }
+
+        .waste-card::after {
+            content: "";
+            position: absolute;
+            top: -65px;
+            right: -65px;
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: var(--category-light);
+            opacity: .55;
+            transition: .4s ease;
+        }
+
+        .waste-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 32px rgba(34, 75, 43, .12);
+            border-color: var(--category-border);
+        }
+
+        .waste-card:hover::after {
+            transform: scale(1.3);
+        }
+
+        .biodegradable {
+            --category-color: #4c9a59;
+            --category-light: #e0f2df;
+            --category-border: #b9dcb8;
+        }
+
+        .recyclable {
+            --category-color: #3885c5;
+            --category-light: #e1effb;
+            --category-border: #b8d5ed;
+        }
+
+        .special {
+            --category-color: #d49a39;
+            --category-light: #fbf0d9;
+            --category-border: #ead3a4;
+        }
+
+        /* CARD ICON */
+
+        .waste-icon {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 68px;
+            height: 68px;
+            margin-bottom: 21px;
+            background: var(--category-light);
+            border: 1px solid var(--category-border);
+            border-radius: 18px;
+            font-size: 35px;
+            transition: all .35s ease;
+        }
+
+        .waste-card:hover .waste-icon {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        /* CATEGORY TEXT */
+
+        .category-label {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 6px 11px;
+            margin-bottom: 12px;
+            border-radius: 20px;
+            background: var(--category-light);
+            color: var(--category-color);
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .waste-card h2 {
+            position: relative;
+            z-index: 1;
+            color: #245c42;
+            font-size: 19px;
+            line-height: 1.4;
+            margin: 0 0 11px;
+        }
+
+        .waste-card p {
+            color: #758277;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0 0 15px;
+        }
+
+        /* WASTE LIST */
+
+        .waste-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 22px;
+        }
+
+        .waste-card li {
+            position: relative;
+            padding: 9px 0 9px 25px;
+            color: #4d5d52;
+            font-size: 13px;
+            line-height: 1.5;
+            border-bottom: 1px solid #edf1eb;
+            transition: .2s ease;
+        }
+
+        .waste-card li:last-child {
+            border-bottom: none;
+        }
+
+        .waste-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            color: var(--category-color);
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .waste-card li:hover {
+            padding-left: 30px;
+            color: #245c42;
+        }
+
+        /* CARD REMINDER */
+
+        .card-reminder {
+            margin-top: auto;
+            padding: 15px;
+            background: var(--category-light);
+            border-radius: 12px;
+            border-left: 4px solid var(--category-color);
+            color: #536b58;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .card-reminder strong {
+            display: block;
+            color: #315b40;
+            margin-bottom: 5px;
+        }
+
+        /* GENERAL REMINDER */
+
+        .reminder {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 25px;
+            margin-top: 30px;
+            background: linear-gradient(110deg, #e5f2e4, #f2f8ee);
+            border: 1px solid #d1e4cd;
+            border-radius: 17px;
+            transition: .3s ease;
+        }
+
+        .reminder:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(34, 75, 43, .07);
+        }
+
+        .reminder-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            background: #d4ead1;
+            border-radius: 15px;
+            font-size: 27px;
+        }
+
+        .reminder h3 {
+            color: #245c42;
+            font-size: 17px;
+            margin: 2px 0 8px;
+        }
+
+        .reminder p {
+            color: #607560;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* BOTTOM RIGHT BUTTON */
+
+        .back-button-container {
+            display: flex;
+            justify-content: flex-end;
+            margin: 35px 0 15px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            padding: 16px 28px;
+            background: linear-gradient(135deg, #176b3b, #35a65e);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            border-radius: 13px;
+            border: 1px solid rgba(255,255,255,.2);
+            box-shadow: 0 7px 19px rgba(23, 107, 59, .25);
+            transition: all .3s ease;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, #12552f, #238c4c);
+            transform: translateY(-5px);
+            box-shadow: 0 13px 27px rgba(23, 107, 59, .35);
+        }
+
+        .back-button .arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 27px;
+            height: 27px;
+            background: rgba(255,255,255,.18);
+            border-radius: 8px;
+            font-size: 19px;
+            transition: transform .3s ease;
+        }
+
+        .back-button:hover .arrow {
+            transform: translateX(-5px);
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .waste-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .special {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .guide-container {
+                padding: 25px 15px;
+            }
+
+            .guide-header {
+                padding: 35px 20px;
+                border-radius: 17px;
+            }
+
+            .guide-header h1 {
+                font-size: 25px;
+            }
+
+            .header-icon {
+                width: 65px;
+                height: 65px;
+                font-size: 33px;
+            }
+
+            .waste-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .special {
+                grid-column: auto;
+            }
+
+            .waste-card {
+                padding: 23px;
+            }
+
+            .reminder {
+                padding: 20px;
+                gap: 13px;
+            }
+
+            .reminder-icon {
+                width: 43px;
+                height: 43px;
+                font-size: 23px;
+            }
+
+            .back-button-container {
+                justify-content: stretch;
+            }
+
+            .back-button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="guide-container">
+
+        <!-- PAGE HEADER -->
+
+        <header class="guide-header">
+
+            <div class="header-icon">♻️</div>
+
+            <span class="header-label">EcoPoblacion Community Guide</span>
+
+            <h1>Waste Segregation Guide</h1>
+
+            <p>
+                A cleaner community starts with proper waste segregation.
+                Learn how to identify, separate, and dispose of different
+                types of waste responsibly.
+            </p>
+
+        </header>
+
+        <!-- INTRODUCTION -->
+
+        <section class="section-intro">
+            <h2>Know Your Waste Categories</h2>
+            <p>
+                Separate your waste properly by identifying which category
+                each material belongs to.
+            </p>
+        </section>
+
+        <!-- WASTE CATEGORIES -->
+
+        <section class="waste-grid">
+
+            <!-- BIODEGRADABLE WASTE -->
+
+            <article class="waste-card biodegradable">
+
+                <div class="waste-icon">🍃</div>
+
+                <span class="category-label">Natural Waste</span>
+
+                <h2>Biodegradable Waste</h2>
+
+                <p>
+                    Waste that can naturally decompose through biological
+                    processes.
+                </p>
+
+                <ul>
+                    <li>Fruit and vegetable peels</li>
+                    <li>Leftover food</li>
+                    <li>Dry leaves</li>
+                    <li>Grass and garden waste</li>
+                    <li>Eggshells</li>
+                </ul>
+
+                <div class="card-reminder">
+                    <strong>🌱 Proper Disposal</strong>
+                    Keep food scraps separate from other waste. Suitable
+                    materials may be composted.
+                </div>
+
+            </article>
+
+            <!-- RECYCLABLE WASTE -->
+
+            <article class="waste-card recyclable">
+
+                <div class="waste-icon">♻️</div>
+
+                <span class="category-label">Reusable Materials</span>
+
+                <h2>Recyclable Waste</h2>
+
+                <p>
+                    Materials that can be collected, processed, and turned
+                    into useful products again.
+                </p>
+
+                <ul>
+                    <li>Plastic bottles</li>
+                    <li>Clean paper</li>
+                    <li>Cardboard boxes</li>
+                    <li>Glass bottles and jars</li>
+                    <li>Metal cans</li>
+                </ul>
+
+                <div class="card-reminder">
+                    <strong>♻️ Proper Disposal</strong>
+                    Clean and dry recyclable materials before storing them.
+                    Keep them separate from food waste.
+                </div>
+
+            </article>
+
+            <!-- NON-BIODEGRADABLE / SPECIAL WASTE -->
+
+            <article class="waste-card special">
+
+                <div class="waste-icon">🗑️</div>
+
+                <span class="category-label">Special Handling</span>
+
+                <h2>Non-Biodegradable / Special Waste</h2>
+
+                <p>
+                    Waste that cannot easily decompose or requires special
+                    handling and disposal.
+                </p>
+
+                <ul>
+                    <li>Contaminated packaging</li>
+                    <li>Batteries</li>
+                    <li>Expired medicines</li>
+                    <li>Electronic waste</li>
+                    <li>Fluorescent bulbs</li>
+                    <li>Chemical containers</li>
+                </ul>
+
+                <div class="card-reminder">
+                    <strong>⚠️ Proper Disposal</strong>
+                    Keep these materials separate from biodegradable and
+                    recyclable waste. Batteries, expired medicines, and
+                    other special waste should be brought to appropriate
+                    collection or drop-off points.
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- GENERAL REMINDER -->
+
+        <section class="reminder">
+
+            <div class="reminder-icon">🌱</div>
+
+            <div>
+                <h3>Help Keep Poblacion Clean!</h3>
+
+                <p>
+                    Always separate your waste before disposal. Use appropriate
+                    containers, avoid littering, and follow the verified
+                    collection and disposal instructions provided by your
+                    barangay. Every small action helps build a cleaner,
+                    healthier community.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- BOTTOM RIGHT BUTTON -->
+
+        <div class="back-button-container">
+            <a href="../resident/dashboard.html" class="back-button">
+                <span class="arrow">←</span>
+                Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

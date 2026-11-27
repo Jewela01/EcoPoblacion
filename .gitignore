@@ -1,0 +1,26 @@
+# Environment files - keep passwords private
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Logs
+*.log
+
+# Backup files
+*.zip
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# User-uploaded files
+uploads/

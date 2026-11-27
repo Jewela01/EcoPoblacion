@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About EcoPoblacion</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f5ee;
+            color: #294b36;
+        }
+
+        /* HEADER */
+        .navbar {
+            width: 100%;
+            min-height: 76px;
+            padding: 14px 5%;
+            background: #174b2e;
+            border-bottom: 3px solid #48a766;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e2f4e5;
+            color: #247642;
+            border-radius: 13px;
+            font-size: 26px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(-12deg) scale(1.08);
+        }
+
+        .logo span:last-child {
+            color: #72d38e;
+        }
+
+        /* MAIN */
+        .about-container {
+            width: 100%;
+            max-width: 1500px;
+            margin: auto;
+            padding: 45px 5%;
+        }
+
+        /* HERO */
+        .about-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 75px 30px;
+            border-radius: 24px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(
+                120deg,
+                #145b32,
+                #239653,
+                #55b978
+            );
+            box-shadow: 0 12px 30px rgba(30, 100, 55, 0.18);
+        }
+
+        .about-hero::before,
+        .about-hero::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .about-hero::before {
+            width: 300px;
+            height: 300px;
+            top: -170px;
+            left: -70px;
+        }
+
+        .about-hero::after {
+            width: 400px;
+            height: 400px;
+            bottom: -260px;
+            right: -100px;
+        }
+
+        .hero-icon {
+            position: relative;
+            display: inline-flex;
+            width: 75px;
+            height: 75px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            background: rgba(255,255,255,0.17);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 22px;
+            font-size: 42px;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .about-hero h1 {
+            position: relative;
+            margin: 0 0 15px;
+            font-size: 40px;
+            letter-spacing: -1px;
+        }
+
+        .about-hero p {
+            position: relative;
+            max-width: 720px;
+            margin: auto;
+            color: #edfff0;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .hero-label {
+            display: inline-block;
+            position: relative;
+            margin-bottom: 15px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 30px;
+            color: #eaffed;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* INTRO CARDS */
+        .about-section {
+            position: relative;
+            margin-top: 28px;
+            padding: 35px;
+            background: white;
+            border: 1px solid #e1ebe0;
+            border-radius: 20px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.045);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .about-section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(32, 91, 48, 0.09);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-icon {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8f5e9;
+            border-radius: 14px;
+            font-size: 25px;
+        }
+
+        .about-section h2 {
+            margin: 0;
+            color: #205c37;
+            font-size: 23px;
+        }
+
+        .about-section > p {
+            margin: 0;
+            padding-left: 65px;
+            color: #66756b;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* FEATURE AREA */
+        .feature-section {
+            margin-top: 28px;
+            padding: 35px;
+            background: white;
+            border: 1px solid #e1ebe0;
+            border-radius: 20px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.045);
+        }
+
+        .feature-heading {
+            margin-bottom: 25px;
+        }
+
+        .feature-heading h2 {
+            margin: 0 0 9px;
+            color: #205c37;
+            font-size: 25px;
+        }
+
+        .feature-heading p {
+            margin: 0;
+            color: #7b897e;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            position: relative;
+            overflow: hidden;
+            padding: 27px 24px;
+            background: #f5f9f4;
+            border: 1px solid #e2ede1;
+            border-radius: 17px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #239653, #72d38e);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            background: white;
+            border-color: #c8e3cc;
+            box-shadow: 0 12px 24px rgba(35, 100, 53, 0.10);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card .icon {
+            width: 62px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e3f2e5;
+            border-radius: 17px;
+            font-size: 31px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .icon {
+            transform: scale(1.12) rotate(-6deg);
+        }
+
+        .feature-card h3 {
+            margin: 19px 0 10px;
+            color: #315f43;
+            font-size: 17px;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: #718075;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* GOAL */
+        .about-note {
+            position: relative;
+            overflow: hidden;
+            margin-top: 28px;
+            padding: 35px;
+            background: linear-gradient(120deg, #e3f3e5, #f0f8ef);
+            border: 1px solid #d6e9d7;
+            border-left: 5px solid #48a766;
+            border-radius: 18px;
+        }
+
+        .about-note::after {
+            content: "🌱";
+            position: absolute;
+            right: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 75px;
+            opacity: 0.18;
+        }
+
+        .about-note h3 {
+            position: relative;
+            margin: 0 0 12px;
+            color: #245c39;
+            font-size: 21px;
+        }
+
+        .about-note p {
+            position: relative;
+            max-width: 750px;
+            margin: 0;
+            color: #52715a;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* BOTTOM RIGHT BUTTON */
+        .about-bottom {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 38px;
+            padding-top: 25px;
+            border-top: 1px solid #dce8dc;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: linear-gradient(120deg, #247a43, #319653);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 11px;
+            box-shadow: 0 5px 13px rgba(36, 122, 67, 0.17);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #174b2e;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(36, 122, 67, 0.24);
+        }
+
+        /* FOOTER */
+        .footer {
+            width: 100%;
+            padding: 23px 15px;
+            background: #174b2e;
+            border-top: 3px solid #48a766;
+            color: #dceee0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .footer p {
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                min-height: 68px;
+                padding: 12px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .about-container {
+                padding: 25px 5%;
+            }
+
+            .about-hero {
+                padding: 50px 20px;
+                border-radius: 18px;
+            }
+
+            .about-hero h1 {
+                font-size: 29px;
+            }
+
+            .about-hero p {
+                font-size: 14px;
+            }
+
+            .hero-icon {
+                width: 62px;
+                height: 62px;
+                font-size: 34px;
+            }
+
+            .about-section,
+            .feature-section {
+                padding: 25px 20px;
+            }
+
+            .about-section h2,
+            .feature-heading h2 {
+                font-size: 20px;
+            }
+
+            .about-section > p {
+                padding-left: 0;
+                font-size: 14px;
+            }
+
+            .section-heading {
+                gap: 12px;
+            }
+
+            .section-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .feature-card {
+                padding: 23px;
+            }
+
+            .about-note {
+                padding: 27px 22px;
+            }
+
+            .about-note::after {
+                right: 12px;
+                font-size: 48px;
+            }
+
+            .about-note h3 {
+                font-size: 18px;
+                padding-right: 35px;
+            }
+
+            .about-note p {
+                font-size: 14px;
+            }
+
+            .about-bottom {
+                justify-content: stretch;
+            }
+
+            .back-link {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">♻</span>
+            Eco<span>Poblacion</span>
+        </a>
+    </header>
+
+    <main class="about-container">
+
+        <!-- HERO -->
+        <section class="about-hero">
+            <div class="hero-icon">🌿</div>
+            <div class="hero-label">Our Community • Our Environment</div>
+
+            <h1>About EcoPoblacion</h1>
+
+            <p>
+                Building a cleaner, greener, and more responsible community
+                through proper waste management, accessible information,
+                and active community participation.
+            </p>
+        </section>
+
+        <!-- WHAT IS ECOPObLACION -->
+        <section class="about-section">
+
+            <div class="section-heading">
+                <div class="section-icon">🌍</div>
+                <h2>What is EcoPoblacion?</h2>
+            </div>
+
+            <p>
+                EcoPoblacion is a community waste management information
+                platform designed for residents of Poblacion, Abra de Ilog,
+                Occidental Mindoro. It provides a convenient way to view
+                collection schedules, check truck locations, read community
+                announcements, and report waste-related concerns.
+            </p>
+
+        </section>
+
+        <!-- PURPOSE -->
+        <section class="about-section">
+
+            <div class="section-heading">
+                <div class="section-icon">🎯</div>
+                <h2>Our Purpose</h2>
+            </div>
+
+            <p>
+                The purpose of EcoPoblacion is to make waste management
+                information easier to access. Through this platform, residents
+                can stay informed and participate in keeping their surroundings
+                clean. It also provides administrators and collection drivers
+                with tools to manage information and share updates.
+            </p>
+
+        </section>
+
+        <!-- FEATURES -->
+        <section class="feature-section">
+
+            <div class="feature-heading">
+                <h2>What Can You Do with EcoPoblacion?</h2>
+                <p>
+                    Discover the features that help make waste management
+                    easier and community participation more accessible.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="icon">📅</div>
+                    <h3>Collection Schedules</h3>
+                    <p>
+                        View available waste collection schedules and
+                        important collection information.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">🚛</div>
+                    <h3>Live Truck Tracking</h3>
+                    <p>
+                        Check the latest available location shared
+                        by a registered collection driver.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">📢</div>
+                    <h3>Announcements</h3>
+                    <p>
+                        Read community updates and important
+                        waste management announcements.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">📝</div>
+                    <h3>Waste Reporting</h3>
+                    <p>
+                        Submit waste-related concerns and monitor
+                        the status of your reports.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">♻️</div>
+                    <h3>Waste Segregation</h3>
+                    <p>
+                        Learn how to separate biodegradable,
+                        recyclable, residual, and special waste.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">👥</div>
+                    <h3>Community Participation</h3>
+                    <p>
+                        Help promote responsible waste disposal
+                        and a cleaner environment.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GOAL -->
+        <section class="about-section">
+
+            <div class="section-heading">
+                <div class="section-icon">🌱</div>
+                <h2>Our Goal</h2>
+            </div>
+
+            <p>
+                Our goal is to encourage proper waste segregation,
+                improve access to waste collection information, and
+                support community participation in maintaining a
+                cleaner and healthier environment.
+            </p>
+
+        </section>
+
+        <!-- COMMUNITY MESSAGE -->
+        <section class="about-note">
+            <h3>🌱 A Cleaner Community Starts with Everyone</h3>
+            <p>
+                Every properly disposed piece of waste makes a difference.
+                Let us work together toward a cleaner Poblacion.
+            </p>
+        </section>
+
+        <!-- BOTTOM RIGHT BUTTON -->
+        <div class="about-bottom">
+            <a href="../index.html" class="back-link">
+                ← Back to Homepage
+            </a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 EcoPoblacion | Building a Cleaner Community</p>
+    </footer>
+
+</body>
+</html>

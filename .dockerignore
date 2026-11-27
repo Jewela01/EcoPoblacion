@@ -1,0 +1,30 @@
+# Git files
+.git
+.gitignore
+
+# Development tools
+.vscode
+.idea
+
+# Dependencies
+node_modules
+vendor
+
+# Logs
+*.log
+
+# Backup and archive files
+*.zip
+*.bak
+
+# Environment files
+.env
+
+# Database files are mounted separately
+database/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+.env

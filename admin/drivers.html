@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Management | EcoPoblacion</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f5ee;
+            color: #263b2b;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 245px;
+            min-height: 100vh;
+            background: #174b2e;
+            color: white;
+            padding: 25px 16px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 5px 10px 30px;
+        }
+
+        .brand-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 37px;
+            height: 37px;
+            background: #d9f3df;
+            color: #176b3b;
+            border-radius: 10px;
+            font-size: 21px;
+        }
+
+        .sidebar-label {
+            color: #a9cdb4;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            padding: 12px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 14px;
+            color: #e8f3e9;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 13px;
+            transition: 0.25s ease;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #36794e;
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar .logout {
+            margin-top: 20px;
+            background: #123d26;
+        }
+
+        .sidebar .logout:hover {
+            background: #a53e37;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: white;
+            padding: 19px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #48a766;
+            box-shadow: 0 2px 10px rgba(30, 60, 35, 0.04);
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 19px;
+            color: #245b3b;
+        }
+
+        .admin-info {
+            color: #7b887d;
+            font-size: 12px;
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        .admin-info strong {
+            color: #245b3b;
+            font-size: 13px;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1600px;
+            padding: 35px 5%;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        /* WELCOME BANNER */
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #176b3b, #239653, #43ad69);
+            color: white;
+            border-radius: 15px;
+            padding: 30px 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 6px 18px rgba(29, 112, 61, 0.13);
+        }
+
+        .welcome::after {
+            content: "🚛";
+            position: absolute;
+            right: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 65px;
+            opacity: 0.18;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 9px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome p {
+            color: #e1f3e5;
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 650px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* PANELS */
+        .panel {
+            background: white;
+            border: 1px solid #e5ede2;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(30, 60, 35, 0.045);
+            transition: 0.25s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 7px 20px rgba(30, 60, 35, 0.075);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding-bottom: 17px;
+            margin-bottom: 21px;
+            border-bottom: 1px solid #edf1e9;
+        }
+
+        .section-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #e9f5e9;
+            color: #287044;
+            font-size: 18px;
+        }
+
+        .section-heading h2 {
+            color: #245b3b;
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            color: #829083;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        /* DRIVER FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            font-size: 12px;
+            color: #45624b;
+        }
+
+        .form-group input {
+            padding: 12px 14px;
+            border: 1px solid #dce6da;
+            border-radius: 9px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #344a38;
+            background: white;
+            width: 100%;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #398653;
+            box-shadow: 0 0 0 3px rgba(57, 134, 83, 0.09);
+        }
+
+        .form-group input::placeholder {
+            color: #a0aaa1;
+        }
+
+        .form-note {
+            color: #829083;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-top: 2px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 23px;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            transition: 0.25s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg, #21864a, #319957);
+            color: white;
+            box-shadow: 0 3px 8px rgba(33, 134, 74, 0.13);
+        }
+
+        .btn-primary:hover {
+            background: #176b3b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #edf1e9;
+            color: #45624b;
+        }
+
+        .btn-secondary:hover {
+            background: #dfe8dc;
+        }
+
+        /* FORM MESSAGE */
+        .message {
+            margin-top: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .success {
+            color: #267344;
+        }
+
+        .error {
+            color: #c0392b;
+        }
+
+        /* DRIVER COUNT */
+        .driver-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #718071;
+            background: #f2f7f0;
+            border: 1px solid #e7eee4;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        .driver-count strong {
+            color: #267344;
+            font-size: 14px;
+        }
+
+        /* DRIVER TABLE */
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #e8eee5;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 15px;
+            border-bottom: 1px solid #edf0e9;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #edf5eb;
+            color: #45634a;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        td {
+            color: #617064;
+        }
+
+        tbody tr {
+            transition: 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #f7faf5;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .btn-edit {
+            background: #e8f1e7;
+            color: #245c3b;
+            padding: 8px 13px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .btn-edit:hover {
+            background: #d5e8d3;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            background: #f6f8f3;
+            border: 1px dashed #dce6da;
+            padding: 30px 15px;
+            text-align: center;
+            border-radius: 9px;
+            color: #829083;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* BOTTOM ACTION */
+        .bottom-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dfe8dc;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #287044;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.25s ease;
+        }
+
+        .back-btn:hover {
+            background: #174b2e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(23, 75, 46, 0.15);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #174b2e;
+            border-top: 3px solid #48a766;
+            padding: 20px;
+            color: #d3e5d7;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .admin-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .brand {
+                padding: 5px 8px 15px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .sidebar-label {
+                padding-left: 8px;
+            }
+
+            .sidebar .logout {
+                margin-top: 10px;
+            }
+
+            .topbar {
+                padding: 17px 20px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .admin-info {
+                text-align: left;
+            }
+
+            .welcome {
+                padding: 24px 20px;
+            }
+
+            .welcome h2 {
+                font-size: 21px;
+            }
+
+            .welcome::after {
+                right: 15px;
+                font-size: 45px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .bottom-actions {
+                justify-content: stretch;
+            }
+
+            .back-btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">♻</span>
+            <span>EcoPoblacion</span>
+        </div>
+
+        <div class="sidebar-label">ADMINISTRATION</div>
+
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="reports.html">📋 Reports</a>
+            <a href="schedules.html">📅 Schedules</a>
+            <a href="announcements.html">📢 Announcements</a>
+            <a href="drivers.html" class="active">🚛 Drivers</a>
+            <a href="../pages/truck-map.html">📍 Truck Tracking</a>
+        </nav>
+
+        <div class="sidebar-label">ACCOUNT</div>
+
+        <nav>
+            <a href="#" id="logoutBtn" class="logout">↪ Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <h1>Driver Management</h1>
+
+            <div class="admin-info">
+                Logged in as<br>
+                <strong id="adminName">Administrator</strong>
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <!-- WELCOME BANNER -->
+            <section class="welcome">
+                <h2>Manage Drivers 🚛</h2>
+                <p>
+                    Register and manage garbage collection driver accounts
+                    in your community. Keep driver information organized
+                    and up to date.
+                </p>
+            </section>
+
+            <!-- ADD DRIVER FORM -->
+            <section class="panel">
+
+                <div class="section-heading">
+                    <div class="section-icon">👤</div>
+                    <div>
+                        <h2 id="formTitle">Add New Driver</h2>
+                        <p>Enter the driver's account and contact information.</p>
+                    </div>
+                </div>
+
+                <form id="driverForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="full_name">Full Name</label>
+                            <input
+                                type="text"
+                                id="full_name"
+                                required
+                                placeholder="Enter driver's full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                required
+                                placeholder="Enter email address">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input
+                                type="text"
+                                id="phone"
+                                placeholder="Enter contact number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input
+                                type="password"
+                                id="password"
+                                minlength="8"
+                                placeholder="Enter password">
+
+                            <span class="form-note" id="passwordNote">
+                                At least 8 characters. Required for new drivers.
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary" id="saveButton">
+                            Add Driver
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            id="cancelButton"
+                            style="display:none;">
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                    <p id="formMessage" class="message"></p>
+
+                </form>
+
+            </section>
+
+            <!-- REGISTERED DRIVERS -->
+            <section class="panel">
+
+                <div class="section-heading">
+                    <div class="section-icon">🚛</div>
+                    <div>
+                        <h2>Registered Drivers</h2>
+                        <p>View and update the registered driver accounts.</p>
+                    </div>
+                </div>
+
+                <p class="driver-count">
+                    Total Drivers: <strong id="driverCount">0</strong>
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Driver Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Date Registered</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="driverTable">
+                            <tr>
+                                <td colspan="6">Loading drivers...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- BOTTOM ACTION -->
+            <div class="bottom-actions">
+                <a href="dashboard.html" class="back-btn">
+                    ← Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+
+        <footer>
+            © 2026 EcoPoblacion | Administrator Panel
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+const form = document.getElementById("driverForm");
+const driverTable = document.getElementById("driverTable");
+const formMessage = document.getElementById("formMessage");
+
+let editingDriverId = null;
+let drivers = [];
+
+
+// CHECK ADMIN SESSION
+async function checkAdminSession() {
+
+    try {
+
+        const response = await fetch("../php/session.php");
+        const result = await response.json();
+
+        if (
+            !result.success ||
+            !result.user ||
+            result.user.role !== "admin"
+        ) {
+            window.location.href = "../login.html";
+            return false;
+        }
+
+        document.getElementById("adminName").textContent =
+            result.user.full_name;
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Session check failed:", error);
+        window.location.href = "../login.html";
+        return false;
+    }
+}
+
+
+// LOAD DRIVERS
+async function loadDrivers() {
+
+    try {
+
+        const response = await fetch("../php/drivers.php");
+        const result = await response.json();
+
+        if (!result.success) {
+
+            driverTable.innerHTML =
+                "<tr><td colspan='6'>Unable to load drivers.</td></tr>";
+
+            return;
+        }
+
+        drivers = result.drivers;
+
+        document.getElementById("driverCount").textContent =
+            drivers.length;
+
+        driverTable.innerHTML = "";
+
+        if (drivers.length === 0) {
+
+            driverTable.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align:center;">
+                        No drivers registered yet.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        drivers.forEach(driver => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                driver.user_id,
+                driver.full_name,
+                driver.email,
+                driver.phone || "Not provided",
+                driver.created_at
+            ];
+
+            values.forEach(value => {
+
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+
+            });
+
+            const actionCell = document.createElement("td");
+            const editButton = document.createElement("button");
+
+            editButton.textContent = "Edit";
+            editButton.className = "btn-edit";
+
+            editButton.addEventListener("click", () => {
+                editDriver(driver.user_id);
+            });
+
+            actionCell.appendChild(editButton);
+            row.appendChild(actionCell);
+
+            driverTable.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        driverTable.innerHTML =
+            "<tr><td colspan='6'>Something went wrong.</td></tr>";
+    }
+}
+
+
+// ADD OR UPDATE DRIVER
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const driverData = {
+        user_id: editingDriverId,
+        full_name: document.getElementById("full_name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        password: document.getElementById("password").value
+    };
+
+    if (!editingDriverId && !driverData.password) {
+
+        showMessage(
+            "Please enter a password for the new driver.",
+            false
+        );
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch("../php/drivers.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(driverData)
+        });
+
+        const result = await response.json();
+
+        showMessage(result.message, result.success);
+
+        if (result.success) {
+
+            resetForm();
+            loadDrivers();
+        }
+
+    } catch (error) {
+
+        showMessage(
+            "Unable to connect to the server.",
+            false
+        );
+
+        console.error(error);
+    }
+});
+
+
+// EDIT DRIVER
+function editDriver(id) {
+
+    const driver = drivers.find(item => item.user_id == id);
+
+    if (!driver) return;
+
+    editingDriverId = driver.user_id;
+
+    document.getElementById("full_name").value =
+        driver.full_name;
+
+    document.getElementById("email").value =
+        driver.email;
+
+    document.getElementById("phone").value =
+        driver.phone || "";
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("formTitle").textContent =
+        "Edit Driver Information";
+
+    document.getElementById("saveButton").textContent =
+        "Save Changes";
+
+    document.getElementById("passwordNote").textContent =
+        "Leave blank to keep the current password.";
+
+    document.getElementById("cancelButton").style.display =
+        "inline-block";
+
+    formMessage.textContent = "";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// RESET FORM
+function resetForm() {
+
+    form.reset();
+
+    editingDriverId = null;
+
+    document.getElementById("formTitle").textContent =
+        "Add New Driver";
+
+    document.getElementById("saveButton").textContent =
+        "Add Driver";
+
+    document.getElementById("passwordNote").textContent =
+        "At least 8 characters. Required for new drivers.";
+
+    document.getElementById("cancelButton").style.display =
+        "none";
+}
+
+
+// CANCEL EDIT
+document.getElementById("cancelButton")
+    .addEventListener("click", function() {
+
+    resetForm();
+    formMessage.textContent = "";
+    formMessage.className = "message";
+
+});
+
+
+// DISPLAY MESSAGES
+function showMessage(message, success) {
+
+    formMessage.textContent = message;
+
+    formMessage.className =
+        success ? "message success" : "message error";
+}
+
+
+// LOGOUT
+document.getElementById("logoutBtn")
+    .addEventListener("click", async function(event) {
+
+    event.preventDefault();
+
+    try {
+
+        await fetch("../php/logout.php", {
+            method: "POST"
+        });
+
+    } finally {
+
+        window.location.href = "../login.html";
+    }
+
+});
+
+
+// START PAGE
+async function initializePage() {
+
+    const allowed = await checkAdminSession();
+
+    if (allowed) {
+        loadDrivers();
+    }
+}
+
+initializePage();
+
+</script>
+
+</body>
+</html>

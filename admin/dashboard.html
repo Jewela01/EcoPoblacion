@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | EcoPoblacion</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --dark-green: #174b2e;
+            --primary-green: #21864a;
+            --light-green: #eaf5ec;
+            --text-green: #245b3b;
+            --muted: #78877b;
+            --border: #e5ede3;
+            --background: #f0f5ee;
+        }
+
+        body {
+            background: var(--background);
+            color: #263b2b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 255px;
+            background: linear-gradient(180deg, #174b2e, #123e27);
+            color: white;
+            padding: 25px 16px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 18px rgba(0,0,0,0.07);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px 30px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: rgba(114,211,142,0.17);
+            border: 1px solid rgba(114,211,142,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .brand-name span {
+            color: #72d38e;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 10px;
+            color: #b8d7c1;
+            margin-top: 4px;
+        }
+
+        .sidebar-label {
+            color: #a9c9b2;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.3px;
+            padding: 12px;
+            margin-top: 5px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            color: #e3f0e6;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: 0.25s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-icon {
+            width: 23px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .sidebar a.active {
+            background: linear-gradient(110deg, #2d8750, #398f58);
+            color: white;
+            border-color: rgba(255,255,255,0.13);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .sidebar .logout {
+            margin-top: 12px;
+            background: rgba(0,0,0,0.13);
+        }
+
+        .sidebar .logout:hover {
+            background: #9b3f3f;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 20px 10px 5px;
+        }
+
+        .sidebar-note {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 14px;
+            border-radius: 11px;
+            font-size: 11px;
+            color: #d4e9d9;
+            line-height: 1.6;
+        }
+
+        .sidebar-note strong {
+            display: block;
+            color: white;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: white;
+            padding: 17px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topbar h2 {
+            font-size: 18px;
+            color: var(--text-green);
+        }
+
+        .topbar-subtitle {
+            font-size: 11px;
+            color: #89958b;
+            margin-top: 4px;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #657568;
+            font-size: 12px;
+            text-align: right;
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #e4f3e7;
+            color: #277c43;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            border: 1px solid #cfe5d3;
+        }
+
+        .admin-info strong {
+            display: block;
+            color: var(--text-green);
+            margin-top: 4px;
+            font-size: 13px;
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 30px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        /* WELCOME */
+        .welcome {
+            background: linear-gradient(115deg, #176b3b, #239653, #43ad69);
+            padding: 32px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(23,107,59,0.15);
+        }
+
+        .welcome::after {
+            content: "🌿";
+            position: absolute;
+            right: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 100px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.16);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 13px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome p {
+            max-width: 650px;
+            color: #e0f2e5;
+            font-size: 13px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* STATISTICS */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            color: var(--text-green);
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            font-size: 11px;
+            color: #89958b;
+            margin-top: 5px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 21px;
+            border-radius: 15px;
+            box-shadow: 0 3px 14px rgba(30,60,35,0.04);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #48a766;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(30,60,35,0.09);
+            border-color: #c8dfcb;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .stat-green { background: #e5f5e9; }
+        .stat-orange { background: #fff1df; }
+        .stat-blue { background: #e7f1fc; }
+        .stat-purple { background: #f0eaff; }
+        .stat-teal { background: #e2f5f2; }
+        .stat-yellow { background: #fff7dd; }
+
+        .stat-tag {
+            font-size: 10px;
+            color: #8b998e;
+            background: #f4f7f2;
+            padding: 5px 8px;
+            border-radius: 20px;
+        }
+
+        .stat-card p {
+            color: #7a887b;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h2 {
+            color: var(--text-green);
+            font-size: 29px;
+            font-weight: bold;
+        }
+
+        /* MAIN GRID */
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 3px 14px rgba(30,60,35,0.04);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .panel-header h2 {
+            font-size: 16px;
+            color: var(--text-green);
+        }
+
+        .panel-header p {
+            font-size: 11px;
+            color: #89958b;
+            margin-top: 5px;
+        }
+
+        .view-link {
+            color: #398653;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .view-link:hover {
+            color: #174b2e;
+        }
+
+        /* REPORTS */
+        .empty-state {
+            background: #f6f8f3;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 10px;
+            color: #829083;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .recent-report {
+            padding: 16px;
+            border: 1px solid #e8eee5;
+            border-radius: 11px;
+            margin-bottom: 12px;
+            background: #ffffff;
+            transition: 0.25s ease;
+        }
+
+        .recent-report:hover {
+            background: #f8fbf7;
+            border-color: #b8d8bd;
+            transform: translateX(3px);
+        }
+
+        .recent-report h3 {
+            font-size: 14px;
+            color: var(--text-green);
+            margin-bottom: 9px;
+        }
+
+        .recent-report p {
+            font-size: 12px;
+            color: #778477;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .report-status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #edf5e9;
+            color: #36794e;
+            font-size: 10px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* QUICK ACTIONS */
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px;
+            border: 1px solid #e8eee5;
+            border-radius: 11px;
+            margin-bottom: 11px;
+            color: #31583c;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.25s ease;
+        }
+
+        .quick-link:hover {
+            background: #f1f8f1;
+            border-color: #b8d8bd;
+            transform: translateX(4px);
+        }
+
+        .quick-icon {
+            width: 43px;
+            height: 43px;
+            background: #eaf5ec;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+            transition: 0.25s;
+        }
+
+        .quick-link:hover .quick-icon {
+            transform: scale(1.08);
+        }
+
+        .quick-link strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #285c39;
+        }
+
+        .quick-link small {
+            color: #829083;
+            font-size: 11px;
+        }
+
+        .quick-arrow {
+            margin-left: auto;
+            color: #94a498;
+            font-size: 17px;
+        }
+
+        /* NOTICE */
+        .notice {
+            background: #eaf5ec;
+            border: 1px solid #d6e9d9;
+            border-left: 4px solid #398653;
+            padding: 18px;
+            border-radius: 11px;
+            color: #45624b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 5px;
+        }
+
+        .notice strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #245b3b;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 20px 30px;
+            color: #879287;
+            text-align: center;
+            font-size: 11px;
+            border-top: 1px solid #e4ebe1;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                padding: 5px 8px 17px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .sidebar a {
+                padding: 12px 9px;
+                font-size: 12px;
+            }
+
+            .sidebar-label {
+                padding-left: 8px;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .sidebar .logout {
+                margin-top: 8px;
+            }
+
+            .topbar {
+                padding: 15px;
+            }
+
+            .topbar h2 {
+                font-size: 15px;
+            }
+
+            .content {
+                padding: 20px 14px;
+            }
+
+            .welcome {
+                padding: 25px 20px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .welcome::after {
+                right: 12px;
+                top: 15px;
+                transform: none;
+                font-size: 55px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h2 {
+                font-size: 24px;
+            }
+
+            .stat-tag {
+                display: none;
+            }
+
+            .stat-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .admin-avatar {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
+        @media (max-width: 370px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-info {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♻</div>
+            <div>
+                <div class="brand-name">Eco<span>Poblacion</span></div>
+                <small>ADMIN CONTROL CENTER</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">ADMINISTRATION</div>
+
+        <nav>
+            <a href="dashboard.html" class="active">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="reports.html">
+                <span class="nav-icon">📋</span> Reports
+            </a>
+
+            <a href="schedules.html">
+                <span class="nav-icon">📅</span> Schedules
+            </a>
+
+            <a href="announcements.html">
+                <span class="nav-icon">📢</span> Announcements
+            </a>
+
+            <a href="drivers.html">
+                <span class="nav-icon">🚛</span> Drivers
+            </a>
+
+            <a href="../pages/truck-map.html">
+                <span class="nav-icon">📍</span> Truck Tracking
+            </a>
+        </nav>
+
+        <div class="sidebar-label">ACCOUNT</div>
+
+        <nav>
+            <a href="#" id="logoutBtn" class="logout">
+                <span class="nav-icon">↪</span> Logout
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>🌱 Keep Our Community Green</strong>
+                Manage community services and help maintain a cleaner environment.
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Administrator Dashboard</h2>
+                <div class="topbar-subtitle">
+                    Community management overview
+                </div>
+            </div>
+
+            <div class="admin-info">
+                <div>
+                    Logged in as
+                    <strong id="adminName">Administrator</strong>
+                </div>
+
+                <div class="admin-avatar">👤</div>
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <!-- WELCOME -->
+            <section class="welcome">
+
+                <div class="welcome-label">🌿 ADMINISTRATOR PANEL</div>
+
+                <h1>
+                    Welcome, <span id="welcomeName">Administrator</span>!
+                </h1>
+
+                <p>
+                    Manage waste reports, collection schedules, announcements,
+                    and garbage truck activities in your community.
+                    Keep everything organized in one place.
+                </p>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Community Overview</h2>
+                    <p>Live statistics from your EcoPoblacion database</p>
+                </div>
+            </div>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-green">📋</div>
+                        <span class="stat-tag">REPORTS</span>
+                    </div>
+                    <p>Total Reports</p>
+                    <h2 id="totalReports">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-orange">⏳</div>
+                        <span class="stat-tag">PENDING</span>
+                    </div>
+                    <p>Pending Reports</p>
+                    <h2 id="pendingReports">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-blue">🔄</div>
+                        <span class="stat-tag">ONGOING</span>
+                    </div>
+                    <p>In Progress</p>
+                    <h2 id="progressReports">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-purple">✅</div>
+                        <span class="stat-tag">COMPLETED</span>
+                    </div>
+                    <p>Resolved Reports</p>
+                    <h2 id="resolvedReports">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-teal">🏠</div>
+                        <span class="stat-tag">COMMUNITY</span>
+                    </div>
+                    <p>Total Residents</p>
+                    <h2 id="totalResidents">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-yellow">🚛</div>
+                        <span class="stat-tag">TEAM</span>
+                    </div>
+                    <p>Total Drivers</p>
+                    <h2 id="totalDrivers">--</h2>
+                </div>
+
+            </section>
+
+
+            <!-- MAIN DASHBOARD GRID -->
+            <div class="section-grid">
+
+                <!-- RECENT REPORTS -->
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>📋 Recent Resident Reports</h2>
+                            <p>Latest concerns submitted by residents</p>
+                        </div>
+
+                        <a href="reports.html" class="view-link">
+                            View All →
+                        </a>
+                    </div>
+
+                    <div id="recentReportsList">
+                        <div class="empty-state">
+                            Loading recent reports...
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- QUICK ACTIONS -->
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>⚡ Quick Actions</h2>
+                            <p>Access important management tools</p>
+                        </div>
+                    </div>
+
+                    <a href="reports.html" class="quick-link">
+                        <span class="quick-icon">📋</span>
+                        <span>
+                            <strong>Manage Reports</strong>
+                            <small>Review resident concerns</small>
+                        </span>
+                        <span class="quick-arrow">›</span>
+                    </a>
+
+                    <a href="schedules.html" class="quick-link">
+                        <span class="quick-icon">📅</span>
+                        <span>
+                            <strong>Manage Schedules</strong>
+                            <small>Organize waste collection</small>
+                        </span>
+                        <span class="quick-arrow">›</span>
+                    </a>
+
+                    <a href="announcements.html" class="quick-link">
+                        <span class="quick-icon">📢</span>
+                        <span>
+                            <strong>Post Announcement</strong>
+                            <small>Share community updates</small>
+                        </span>
+                        <span class="quick-arrow">›</span>
+                    </a>
+
+                    <a href="drivers.html" class="quick-link">
+                        <span class="quick-icon">🚛</span>
+                        <span>
+                            <strong>Manage Drivers</strong>
+                            <small>Manage driver accounts</small>
+                        </span>
+                        <span class="quick-arrow">›</span>
+                    </a>
+
+                </section>
+
+            </div>
+
+
+            <!-- COMMUNITY NOTICE -->
+            <div class="notice">
+                <strong>🌱 Community Management</strong>
+                Keep the community informed by maintaining accurate collection
+                schedules and responding to resident reports. Your work helps
+                create a cleaner, safer, and greener community.
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 EcoPoblacion | Administrator Panel
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+// Check admin session
+fetch("../php/session.php")
+    .then(response => response.json())
+    .then(result => {
+
+        if (!result.success || !result.user || result.user.role !== "admin") {
+            window.location.href = "../login.html";
+            return;
+        }
+
+        const name = result.user.full_name;
+
+        document.getElementById("adminName").textContent = name;
+        document.getElementById("welcomeName").textContent = name;
+
+        // Load dashboard statistics after admin verification
+        loadDashboardStatistics();
+
+    })
+    .catch(() => {
+        window.location.href = "../login.html";
+    });
+
+
+// Load real statistics from MySQL
+async function loadDashboardStatistics() {
+
+    try {
+        const response = await fetch("../php/admin_dashboard.php");
+        const result = await response.json();
+
+        if (!result.success) {
+            console.error("Failed to load dashboard statistics.");
+            return;
+        }
+
+        const stats = result.statistics;
+
+        // Display recent resident reports
+        const recentReports = result.recent_reports;
+        const reportContainer = document.getElementById("recentReportsList");
+
+        reportContainer.innerHTML = "";
+
+        if (recentReports.length === 0) {
+
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent = "No resident reports yet.";
+
+            reportContainer.appendChild(empty);
+
+        } else {
+
+            recentReports.forEach(report => {
+
+                const card = document.createElement("div");
+                card.className = "recent-report";
+
+                const title = document.createElement("h3");
+                title.textContent = report.report_type;
+
+                const resident = document.createElement("p");
+                resident.textContent = "Resident: " + report.full_name;
+
+                const location = document.createElement("p");
+                location.textContent = "Location: " + report.location;
+
+                const date = document.createElement("p");
+                date.textContent = "Date: " + report.created_at;
+
+                const status = document.createElement("span");
+                status.className = "report-status";
+                status.textContent = report.status.replace("_", " ").toUpperCase();
+
+                card.appendChild(title);
+                card.appendChild(resident);
+                card.appendChild(location);
+                card.appendChild(date);
+                card.appendChild(status);
+
+                reportContainer.appendChild(card);
+
+            });
+
+        }
+
+        // Display dashboard statistics
+        document.getElementById("totalReports").textContent =
+            stats.total_reports;
+
+        document.getElementById("pendingReports").textContent =
+            stats.pending_reports;
+
+        document.getElementById("progressReports").textContent =
+            stats.in_progress_reports;
+
+        document.getElementById("resolvedReports").textContent =
+            stats.resolved_reports;
+
+        document.getElementById("totalResidents").textContent =
+            stats.total_residents;
+
+        document.getElementById("totalDrivers").textContent =
+            stats.total_drivers;
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+    }
+}
+
+
+// Logout
+document.getElementById("logoutBtn").addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    fetch("../php/logout.php", {
+        method: "POST"
+    })
+    .then(() => {
+        window.location.href = "../login.html";
+    })
+    .catch(() => {
+        window.location.href = "../login.html";
+    });
+
+});
+
+</script>
+
+</body>
+</html>

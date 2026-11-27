@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Schedules | EcoPoblacion</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --dark-green: #174b2e;
+            --primary-green: #21864a;
+            --light-green: #eaf5ec;
+            --text-green: #245b3b;
+            --muted: #78877b;
+            --border: #e5ede3;
+            --background: #f0f5ee;
+        }
+
+        body {
+            background: var(--background);
+            color: #263b2b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 255px;
+            background: linear-gradient(180deg, #174b2e, #123e27);
+            color: white;
+            padding: 25px 16px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 18px rgba(0,0,0,0.07);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px 30px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: rgba(114,211,142,0.17);
+            border: 1px solid rgba(114,211,142,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .brand-name span {
+            color: #72d38e;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 10px;
+            color: #b8d7c1;
+            margin-top: 4px;
+        }
+
+        .sidebar-label {
+            color: #a9c9b2;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.3px;
+            padding: 12px;
+            margin-top: 5px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            color: #e3f0e6;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: 0.25s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-icon {
+            width: 23px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .sidebar a.active {
+            background: linear-gradient(110deg, #2d8750, #398f58);
+            color: white;
+            border-color: rgba(255,255,255,0.13);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .sidebar .logout {
+            margin-top: 12px;
+            background: rgba(0,0,0,0.13);
+        }
+
+        .sidebar .logout:hover {
+            background: #9b3f3f;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 20px 10px 5px;
+        }
+
+        .sidebar-note {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 14px;
+            border-radius: 11px;
+            font-size: 11px;
+            color: #d4e9d9;
+            line-height: 1.6;
+        }
+
+        .sidebar-note strong {
+            display: block;
+            color: white;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            padding: 17px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topbar h2 {
+            font-size: 18px;
+            color: var(--text-green);
+        }
+
+        .topbar-subtitle {
+            font-size: 11px;
+            color: #89958b;
+            margin-top: 4px;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #657568;
+            font-size: 12px;
+            text-align: right;
+        }
+
+        .admin-info strong {
+            display: block;
+            color: var(--text-green);
+            margin-top: 4px;
+            font-size: 13px;
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #e4f3e7;
+            color: #277c43;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            border: 1px solid #cfe5d3;
+        }
+
+        .content {
+            padding: 35px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        /* HERO */
+        .heading {
+            background: linear-gradient(115deg, #176b3b, #239653, #43ad69);
+            padding: 36px;
+            border-radius: 19px;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(23,107,59,0.15);
+        }
+
+        .heading::after {
+            content: "📅";
+            position: absolute;
+            right: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 105px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .heading-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.16);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 13px;
+        }
+
+        .heading h1 {
+            color: white;
+            font-size: 29px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .heading p {
+            color: #e0f2e5;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 650px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* PANELS */
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 3px 14px rgba(30,60,35,0.04);
+            border: 1px solid var(--border);
+            margin-bottom: 23px;
+        }
+
+        .panel h2 {
+            font-size: 18px;
+            color: var(--text-green);
+            margin-bottom: 7px;
+        }
+
+        .panel-subtitle {
+            font-size: 12px;
+            color: #89958b;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #45624b;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dce6da;
+            border-radius: 9px;
+            font-size: 13px;
+            font-family: Arial, sans-serif;
+            outline: none;
+            color: #344a38;
+            background: white;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #398653;
+            box-shadow: 0 0 0 3px rgba(57,134,83,0.09);
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        /* WEEKLY COLLECTION DAY DROPDOWN */
+        .day-dropdown {
+            position: relative;
+            width: 100%;
+        }
+
+        .day-dropdown-toggle {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 13px;
+            background: #fff;
+            color: #526354;
+            border: 1px solid #dce6da;
+            border-radius: 9px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: normal;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .day-dropdown-toggle:hover,
+        .day-dropdown-toggle:focus {
+            border-color: #398653;
+            outline: none;
+        }
+
+        .day-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            z-index: 20;
+            max-height: 260px;
+            overflow-y: auto;
+            padding: 8px;
+            background: #fff;
+            border: 1px solid #dce6da;
+            border-radius: 9px;
+            box-shadow: 0 8px 20px rgba(30,60,35,0.12);
+        }
+
+        .day-dropdown.open .day-dropdown-menu {
+            display: block;
+        }
+
+        .day-option {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 9px;
+            border-radius: 7px;
+            color: #45624b;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .day-option:hover {
+            background: #f3f7f1;
+        }
+
+        .day-option input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: #287044;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .day-help {
+            color: #829083;
+            font-size: 10px;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+
+        /* FORM BUTTONS */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 23px;
+            padding-top: 18px;
+            border-top: 1px solid #edf1e9;
+        }
+
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 11px 18px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.25s ease;
+        }
+
+        .save-btn {
+            background: linear-gradient(110deg, #21864a, #319957);
+            color: white;
+            box-shadow: 0 3px 8px rgba(33,134,74,0.14);
+        }
+
+        .save-btn:hover {
+            background: #174b2e;
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            background: #edf1e9;
+            color: #45624b;
+        }
+
+        .cancel-btn:hover {
+            background: #dfe9dc;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* SCHEDULE TABLE */
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #edf1e9;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        th,
+        td {
+            padding: 14px 13px;
+            text-align: left;
+            border-bottom: 1px solid #edf1e9;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        th {
+            color: #52705a;
+            background: #f5f8f3;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        td {
+            color: #526354;
+            line-height: 1.6;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #fafcf9;
+        }
+
+        .action-btn {
+            padding: 8px 11px;
+            margin: 2px;
+            font-size: 10px;
+            border-radius: 7px;
+        }
+
+        .edit-btn {
+            background: #eaf2e5;
+            color: #287044;
+        }
+
+        .edit-btn:hover {
+            background: #d8ead8;
+        }
+
+        .delete-btn {
+            background: #fcebea;
+            color: #b6423b;
+        }
+
+        .delete-btn:hover {
+            background: #f8d9d7;
+        }
+
+        /* MESSAGES */
+        .message {
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 12px;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .message.success {
+            display: block;
+            background: #eaf5e8;
+            color: #287044;
+            border: 1px solid #d3e9d5;
+        }
+
+        .message.error {
+            display: block;
+            background: #fcebea;
+            color: #b6423b;
+            border: 1px solid #f1d2cf;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 15px;
+            color: #829083;
+            font-size: 12px;
+        }
+
+        /* BOTTOM DASHBOARD BUTTON */
+        .bottom-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid #dce8dc;
+        }
+
+        .back-dashboard {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            background: #247a43;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            border-radius: 10px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(36,122,67,0.15);
+        }
+
+        .back-dashboard:hover {
+            background: #174b2e;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(36,122,67,0.22);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 20px 30px;
+            color: #dceee0;
+            text-align: center;
+            font-size: 11px;
+            border-top: 3px solid #48a766;
+            background: #174b2e;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .content {
+                padding: 28px 22px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                padding: 5px 8px 17px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .sidebar a {
+                padding: 12px 9px;
+                font-size: 12px;
+            }
+
+            .sidebar-label {
+                padding-left: 8px;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .sidebar .logout {
+                margin-top: 8px;
+            }
+
+            .topbar {
+                padding: 17px;
+            }
+
+            .content {
+                padding: 25px 18px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .topbar h2 {
+                font-size: 15px;
+            }
+
+            .topbar-subtitle {
+                font-size: 10px;
+            }
+
+            .admin-avatar {
+                width: 36px;
+                height: 36px;
+            }
+
+            .content {
+                padding: 20px 13px;
+            }
+
+            .heading {
+                padding: 27px 20px;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .heading p {
+                font-size: 12px;
+            }
+
+            .heading::after {
+                right: 12px;
+                top: 15px;
+                transform: none;
+                font-size: 55px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .panel h2 {
+                font-size: 16px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .form-actions button {
+                width: 100%;
+            }
+
+            .bottom-actions {
+                justify-content: stretch;
+            }
+
+            .back-dashboard {
+                width: 100%;
+            }
+
+            footer {
+                padding: 18px 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♻</div>
+            <div>
+                <div class="brand-name">Eco<span>Poblacion</span></div>
+                <small>ADMIN CONTROL CENTER</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">ADMINISTRATION</div>
+
+        <nav>
+            <a href="dashboard.html">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="reports.html">
+                <span class="nav-icon">📋</span> Reports
+            </a>
+
+            <a href="schedules.html" class="active">
+                <span class="nav-icon">📅</span> Schedules
+            </a>
+
+            <a href="announcements.html">
+                <span class="nav-icon">📢</span> Announcements
+            </a>
+
+            <a href="drivers.html">
+                <span class="nav-icon">🚛</span> Drivers
+            </a>
+
+            <a href="../pages/truck-map.html">
+                <span class="nav-icon">📍</span> Truck Tracking
+            </a>
+        </nav>
+
+        <div class="sidebar-label">ACCOUNT</div>
+
+        <nav>
+            <a href="#" id="logoutBtn" class="logout">
+                <span class="nav-icon">↪</span> Logout
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>🌱 Keep Our Community Green</strong>
+                Organize collection schedules and help residents manage their waste properly.
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Collection Schedule Management</h2>
+                <div class="topbar-subtitle">
+                    Create and manage community collection schedules
+                </div>
+            </div>
+
+            <div class="admin-info">
+                <div>
+                    Logged in as
+                    <strong id="adminName">Administrator</strong>
+                </div>
+
+                <div class="admin-avatar">👤</div>
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <!-- PAGE HEADING -->
+            <section class="heading">
+
+                <div class="heading-label">📅 SCHEDULE MANAGEMENT</div>
+
+                <h1>Collection Schedules</h1>
+
+                <p>
+                    Create, update, and organize weekly waste collection schedules
+                    for different zones in your community.
+                </p>
+
+            </section>
+
+
+            <div id="message" class="message"></div>
+
+
+            <!-- ADD SCHEDULE FORM -->
+            <section class="panel">
+
+                <h2 id="formTitle">➕ Add Collection Schedule</h2>
+
+                <p class="panel-subtitle">
+                    Enter the collection area, waste type, weekly collection days, and schedule details.
+                </p>
+
+                <form id="scheduleForm">
+
+                    <input type="hidden" id="scheduleId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="area">Collection Area</label>
+
+                            <select id="area" required>
+                                <option value="" disabled selected>Select a collection zone</option>
+                                <option value="Zone 1">Zone 1</option>
+                                <option value="Zone 2">Zone 2</option>
+                                <option value="Zone 3">Zone 3</option>
+                                <option value="Zone 4">Zone 4</option>
+                                <option value="Zone 5">Zone 5</option>
+                                <option value="Zone 6">Zone 6</option>
+                                <option value="Zone 7">Zone 7</option>
+                                <option value="Zone 8">Zone 8</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="wasteType">Waste Type</label>
+
+                            <select id="wasteType" required>
+                                <option value="" disabled selected>Select a waste type</option>
+                                <option value="Biodegradable">Biodegradable</option>
+                                <option value="Recyclable">Recyclable</option>
+                                <option value="Non-Biodegradable / Special Waste">Non-Biodegradable / Special Waste</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Weekly Collection Day(s)</label>
+
+                            <div class="day-dropdown" id="dayDropdown">
+
+                                <button
+                                    type="button"
+                                    class="day-dropdown-toggle"
+                                    id="dayDropdownToggle"
+                                    aria-expanded="false"
+                                >
+                                    <span id="dayDropdownText">
+                                        Select collection day(s)
+                                    </span>
+
+                                    <span aria-hidden="true">▾</span>
+                                </button>
+
+                                <div class="day-dropdown-menu" id="dayDropdownMenu">
+
+                                    <label class="day-option">
+                                        <input type="checkbox" name="collectionDays" value="Monday">
+                                        Monday
+                                    </label>
+
+                                    <label class="day-option">
+                                        <input type="checkbox" name="collectionDays" value="Tuesday">
+                                        Tuesday
+                                    </label>
+
+                                    <label class="day-option">
+                                        <input type="checkbox" name="collectionDays" value="Wednesday">
+                                        Wednesday
+                                    </label>
+
+                                    <label class="day-option">
+                                        <input type="checkbox" name="collectionDays" value="Thursday">
+                                        Thursday
+                                    </label>
+
+                                    <label class="day-option">
+                                        <input type="checkbox" name="collectionDays" value="Friday">
+                                        Friday
+                                    </label>
+
+                                    <label class="day-option">
+                                        <input type="checkbox" name="collectionDays" value="Saturday">
+                                        Saturday
+                                    </label>
+
+                                    <label class="day-option">
+                                        <input type="checkbox" name="collectionDays" value="Sunday">
+                                        Sunday
+                                    </label>
+
+                                    <label class="day-option">
+                                        <input type="checkbox" name="collectionDays" value="No Collection Day">
+                                        No Collection Day
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <span class="day-help">
+                                You can select more than one collection day.
+                            </span>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="collectionTime">Start Collection Time</label>
+
+                            <select id="collectionTime" required>
+                                <option value="" disabled>Select start time</option>
+                                <option value="7:00 AM">7:00 AM</option>
+                                <option value="7:30 AM" selected>7:30 AM</option>
+                                <option value="8:00 AM">8:00 AM</option>
+                                <option value="8:30 AM">8:30 AM</option>
+                                <option value="9:00 AM">9:00 AM</option>
+                                <option value="9:30 AM">9:30 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="10:30 AM">10:30 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="11:30 AM">11:30 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="12:30 PM">12:30 PM</option>
+                                <option value="1:00 PM">1:00 PM</option>
+                                <option value="1:30 PM">1:30 PM</option>
+                                <option value="2:00 PM">2:00 PM</option>
+                                <option value="2:30 PM">2:30 PM</option>
+                                <option value="3:00 PM">3:00 PM</option>
+                                <option value="3:30 PM">3:30 PM</option>
+                                <option value="4:00 PM">4:00 PM</option>
+                                <option value="4:30 PM">4:30 PM</option>
+                                <option value="5:00 PM">5:00 PM</option>
+                                <option value="5:30 PM">5:30 PM</option>
+                                <option value="6:00 PM">6:00 PM</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="collectionEndTime">End Collection Time</label>
+
+                            <input
+                                type="text"
+                                id="collectionEndTime"
+                                list="endTimeOptions"
+                                value="1:00 PM"
+                                placeholder="Select or type a time"
+                                required
+                            >
+
+                            <datalist id="endTimeOptions">
+                                <option value="9:00 AM"></option>
+                                <option value="10:00 AM"></option>
+                                <option value="11:00 AM"></option>
+                                <option value="12:00 PM"></option>
+                                <option value="1:00 PM"></option>
+                                <option value="2:00 PM"></option>
+                                <option value="3:00 PM"></option>
+                                <option value="4:00 PM"></option>
+                                <option value="5:00 PM"></option>
+                            </datalist>
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label for="notes">Additional Notes</label>
+
+                            <textarea
+                                id="notes"
+                                placeholder="Enter additional collection instructions..."
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="save-btn"
+                            id="saveBtn"
+                        >
+                            ✓ Save Schedule
+                        </button>
+
+                        <button
+                            type="button"
+                            class="cancel-btn"
+                            id="cancelBtn"
+                            style="display:none;"
+                        >
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- SCHEDULE LIST -->
+            <section class="panel">
+
+                <h2>📋 Existing Collection Schedules</h2>
+
+                <p class="panel-subtitle">
+                    View, edit, and delete the collection schedules currently saved in the database.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Collection Area</th>
+                                <th>Waste Type</th>
+                                <th>Weekly Collection Day(s)</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>Notes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="scheduleTable">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    Loading schedules...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- BACK TO DASHBOARD -->
+            <div class="bottom-actions">
+
+                <a href="dashboard.html" class="back-dashboard">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <footer>
+            © 2026 EcoPoblacion | Administrator Panel
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // Check admin session
+    async function checkAdminSession() {
+        try {
+            const response = await fetch("../php/session.php");
+            const result = await response.json();
+
+            if (!result.success || !result.user ||
+                result.user.role !== "admin") {
+                window.location.href = "../login.html";
+                return false;
+            }
+
+            document.getElementById("adminName").textContent =
+                result.user.full_name;
+
+            return true;
+
+        } catch (error) {
+            window.location.href = "../login.html";
+            return false;
+        }
+    }
+
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener(
+        "click",
+        async function(event) {
+            event.preventDefault();
+
+            try {
+                await fetch("../php/logout.php", {
+                    method: "POST"
+                });
+            } finally {
+                window.location.href = "../login.html";
+            }
+        }
+    );
+
+
+    // Show message
+    function showMessage(message, type) {
+        const box = document.getElementById("message");
+
+        box.textContent = message;
+        box.className = "message " + type;
+    }
+
+
+    // Load schedules
+    async function loadSchedules() {
+        const table = document.getElementById("scheduleTable");
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-state">
+                    Loading schedules...
+                </td>
+            </tr>`;
+
+        try {
+            const response = await fetch("../php/schedules.php");
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to load schedules."
+                );
+            }
+
+            table.innerHTML = "";
+
+            if (!result.schedules || result.schedules.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            No collection schedules have been added yet.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            result.schedules.forEach(schedule => {
+                const row = document.createElement("tr");
+
+                const values = [
+                    schedule.area,
+                    schedule.waste_type,
+                    schedule.collection_days || "No Collection Day",
+                    schedule.collection_time || "Not set",
+                    schedule.collection_end_time || "Not set",
+                    schedule.notes || "None"
+                ];
+
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                const actions = document.createElement("td");
+
+                const editButton = document.createElement("button");
+                editButton.textContent = "Edit";
+                editButton.className = "action-btn edit-btn";
+                editButton.addEventListener(
+                    "click",
+                    () => editSchedule(schedule)
+                );
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "action-btn delete-btn";
+                deleteButton.addEventListener(
+                    "click",
+                    () => deleteSchedule(schedule.schedule_id)
+                );
+
+                actions.append(editButton, deleteButton);
+                row.appendChild(actions);
+
+                table.appendChild(row);
+            });
+
+        } catch (error) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty-state"></td>
+                </tr>`;
+
+            table.querySelector(".empty-state").textContent =
+                error.message;
+        }
+    }
+
+
+    // Weekly collection day dropdown
+    const dayDropdown = document.getElementById("dayDropdown");
+    const dayDropdownToggle = document.getElementById("dayDropdownToggle");
+    const dayDropdownText = document.getElementById("dayDropdownText");
+
+    const dayCheckboxes = Array.from(
+        document.querySelectorAll('input[name="collectionDays"]')
+    );
+
+
+    function getSelectedCollectionDays() {
+        return dayCheckboxes
+            .filter(box => box.checked)
+            .map(box => box.value);
+    }
+
+
+    function updateDayDropdownText() {
+        const selected = getSelectedCollectionDays();
+
+        dayDropdownText.textContent = selected.length
+            ? selected.join(", ")
+            : "Select collection day(s)";
+    }
+
+
+    function setSelectedCollectionDays(days) {
+        dayCheckboxes.forEach(box => {
+            box.checked = days.includes(box.value);
+        });
+
+        updateDayDropdownText();
+    }
+
+
+    function closeDayDropdown() {
+        dayDropdown.classList.remove("open");
+
+        dayDropdownToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
+
+
+    dayDropdownToggle.addEventListener("click", function() {
+        const isOpen = dayDropdown.classList.toggle("open");
+
+        dayDropdownToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+    });
+
+
+    dayCheckboxes.forEach(box => {
+        box.addEventListener("change", function() {
+
+            if (this.value === "No Collection Day" && this.checked) {
+
+                dayCheckboxes.forEach(other => {
+                    if (other !== this) {
+                        other.checked = false;
+                    }
+                });
+
+            } else if (this.checked) {
+
+                const noneOption = dayCheckboxes.find(
+                    other => other.value === "No Collection Day"
+                );
+
+                if (noneOption) {
+                    noneOption.checked = false;
+                }
+
+            }
+
+            updateDayDropdownText();
+        });
+    });
+
+
+    document.addEventListener("click", function(event) {
+        if (!dayDropdown.contains(event.target)) {
+            closeDayDropdown();
+        }
+    });
+
+
+    // Add or update schedule
+    document.getElementById("scheduleForm").addEventListener(
+        "submit",
+        async function(event) {
+            event.preventDefault();
+
+            const saveButton = document.getElementById("saveBtn");
+
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+
+            const scheduleId =
+                document.getElementById("scheduleId").value;
+
+            const selectedDays = getSelectedCollectionDays();
+
+            if (selectedDays.length === 0) {
+                showMessage(
+                    "Please select at least one weekly collection day.",
+                    "error"
+                );
+
+                saveButton.disabled = false;
+                saveButton.textContent = scheduleId
+                    ? "Update Schedule"
+                    : "Save Schedule";
+
+                return;
+            }
+
+            if (
+                selectedDays.includes("No Collection Day") &&
+                selectedDays.length > 1
+            ) {
+                showMessage(
+                    "No Collection Day cannot be combined with other days.",
+                    "error"
+                );
+
+                saveButton.disabled = false;
+                saveButton.textContent = scheduleId
+                    ? "Update Schedule"
+                    : "Save Schedule";
+
+                return;
+            }
+
+            const schedule = {
+                schedule_id: scheduleId,
+                area: document.getElementById("area").value,
+                waste_type: document.getElementById("wasteType").value,
+                collection_days: selectedDays.join(", "),
+                collection_time: document.getElementById("collectionTime").value.trim(),
+                collection_end_time: document.getElementById("collectionEndTime").value.trim(),
+                notes: document.getElementById("notes").value.trim()
+            };
+
+            try {
+                const response = await fetch("../php/schedules.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(schedule)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || "Unable to save schedule."
+                    );
+                }
+
+                showMessage(
+                    result.message || "Schedule saved successfully.",
+                    "success"
+                );
+
+                resetForm();
+                await loadSchedules();
+
+            } catch (error) {
+                showMessage(error.message, "error");
+
+            } finally {
+                saveButton.disabled = false;
+
+                saveButton.textContent =
+                    document.getElementById("scheduleId").value
+                    ? "Update Schedule"
+                    : "Save Schedule";
+            }
+        }
+    );
+
+
+    // Edit schedule
+    function editSchedule(schedule) {
+
+        document.getElementById("scheduleId").value =
+            schedule.schedule_id;
+
+        document.getElementById("area").value =
+            schedule.area;
+
+        document.getElementById("wasteType").value =
+            schedule.waste_type;
+
+        document.getElementById("collectionTime").value =
+            schedule.collection_time || "";
+
+        document.getElementById("collectionEndTime").value =
+            schedule.collection_end_time || "";
+
+        document.getElementById("notes").value =
+            schedule.notes || "";
+
+        const savedDays = (schedule.collection_days || "")
+            .split(",")
+            .map(day => day.trim())
+            .filter(Boolean);
+
+        setSelectedCollectionDays(savedDays);
+
+        document.getElementById("formTitle").textContent =
+            "✏️ Edit Collection Schedule";
+
+        document.getElementById("saveBtn").textContent =
+            "Update Schedule";
+
+        document.getElementById("cancelBtn").style.display =
+            "inline-block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    // Delete schedule
+    async function deleteSchedule(scheduleId) {
+
+        if (!confirm("Are you sure you want to delete this schedule?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch("../php/schedules.php", {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    schedule_id: scheduleId
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to delete schedule."
+                );
+            }
+
+            showMessage(
+                result.message || "Schedule deleted successfully.",
+                "success"
+            );
+
+            await loadSchedules();
+
+        } catch (error) {
+            showMessage(error.message, "error");
+        }
+    }
+
+
+    // Reset form
+    function resetForm() {
+
+        document.getElementById("scheduleForm").reset();
+
+        document.getElementById("scheduleId").value = "";
+
+        document.getElementById("collectionTime").value =
+            "7:30 AM";
+
+        document.getElementById("collectionEndTime").value =
+            "1:00 PM";
+
+        setSelectedCollectionDays([]);
+
+        closeDayDropdown();
+
+        document.getElementById("formTitle").textContent =
+            "➕ Add Collection Schedule";
+
+        document.getElementById("saveBtn").textContent =
+            "Save Schedule";
+
+        document.getElementById("cancelBtn").style.display =
+            "none";
+    }
+
+
+    // Cancel edit
+    document.getElementById("cancelBtn").addEventListener(
+        "click",
+        resetForm
+    );
+
+
+    // Start page
+    async function startPage() {
+
+        const allowed = await checkAdminSession();
+
+        if (allowed) {
+            loadSchedules();
+        }
+    }
+
+    startPage();
+
+</script>
+
+</body>
+</html>

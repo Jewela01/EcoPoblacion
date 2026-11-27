@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | EcoPoblacion</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f0f5ee;
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+        .navbar {
+            width: 100%;
+            min-height: 82px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #174b2e;
+            border-bottom: 3px solid #48a766;
+            box-shadow: 0 5px 18px rgba(20, 65, 37, .18);
+            position: relative;
+            z-index: 10;
+        }
+
+        .navbar .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+            transition: .25s ease;
+        }
+
+        .navbar .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e2f5e6;
+            color: #218747;
+            border-radius: 14px;
+            font-size: 29px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .13);
+        }
+
+        .navbar .green {
+            color: #72d38e;
+        }
+
+        /* MAIN CONTAINER */
+        .announcement-container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 5% 45px;
+        }
+
+        /* ANNOUNCEMENT HEADER */
+        .announcement-header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #176b3b, #239653, #43ad69);
+            border-radius: 20px;
+            padding: 43px 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 28px rgba(27, 112, 62, .17);
+        }
+
+        .announcement-header::after {
+            content: "📢";
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%) rotate(-10deg);
+            font-size: 125px;
+            opacity: .15;
+            pointer-events: none;
+        }
+
+        .heading-label {
+            display: inline-block;
+            color: #e1f8e7;
+            background: rgba(255, 255, 255, .16);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .announcement-header h1 {
+            color: #ffffff;
+            font-size: clamp(26px, 3vw, 37px);
+            margin: 0 0 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .announcement-header p {
+            color: #e2f5e8;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ANNOUNCEMENT LIST */
+        #announcementList {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        /* ANNOUNCEMENT CARD */
+        .announcement-card {
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+            padding: 27px;
+            border-radius: 17px;
+            border: 1px solid #dfebdd;
+            box-shadow: 0 5px 16px rgba(38, 91, 51, .05);
+            transition: transform .3s ease,
+                        box-shadow .3s ease,
+                        border-color .3s ease;
+        }
+
+        .announcement-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #218747, #69c780);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s ease;
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-7px);
+            border-color: #a9d4b0;
+            box-shadow: 0 15px 30px rgba(35, 116, 61, .12);
+        }
+
+        .announcement-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .announcement-card h2 {
+            color: #245c3a;
+            margin: 0 0 13px;
+            font-size: 20px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        /* PUBLISHED DATE */
+        .announcement-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #eaf4e9;
+            color: #34764b;
+            border: 1px solid #d9ead8;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        /* ANNOUNCEMENT CONTENT */
+        .announcement-content {
+            color: #526357;
+            line-height: 1.9;
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin: 0;
+        }
+
+        /* EMPTY STATE */
+        .empty-message {
+            grid-column: 1 / -1;
+            background: #ffffff;
+            padding: 50px 25px;
+            border-radius: 16px;
+            border: 1px dashed #a9c9a9;
+            text-align: center;
+            color: #718071;
+            box-shadow: 0 5px 15px rgba(38, 91, 51, .04);
+        }
+
+        .empty-message h3 {
+            color: #245c3b;
+            margin-bottom: 10px;
+        }
+
+        .empty-message p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* BOTTOM BACK BUTTON */
+        .announcement-bottom {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 35px;
+            padding-top: 22px;
+            border-top: 1px solid #dce8da;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 22px;
+            background: #218747;
+            color: white;
+            border: 1px solid #218747;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s ease;
+            box-shadow: 0 4px 12px rgba(35, 116, 61, .15);
+        }
+
+        .back-link:hover {
+            background: #174b2e;
+            border-color: #174b2e;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 16px rgba(35, 116, 61, .2);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #174b2e;
+            color: #e2f2e5;
+            text-align: center;
+            padding: 30px 15px;
+            border-top: 3px solid #48a766;
+        }
+
+        .footer-logo {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .footer p {
+            color: #c6e2cd;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* TABLET */
+        @media (max-width: 1000px) {
+            .announcement-container {
+                padding: 35px 4% 40px;
+            }
+
+            #announcementList {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .navbar {
+                padding: 0 4%;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .navbar {
+                min-height: 72px;
+                padding: 0 5%;
+            }
+
+            .navbar .logo {
+                font-size: 19px;
+                gap: 9px;
+            }
+
+            .logo-icon {
+                width: 41px;
+                height: 41px;
+                font-size: 25px;
+                border-radius: 12px;
+            }
+
+            .announcement-container {
+                padding: 25px 5% 35px;
+            }
+
+            #announcementList {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .announcement-card {
+                padding: 23px;
+            }
+
+            .announcement-card h2 {
+                font-size: 18px;
+            }
+
+            .announcement-header {
+                padding: 32px 23px;
+                border-radius: 16px;
+            }
+
+            .announcement-header::after {
+                right: -10px;
+                font-size: 90px;
+            }
+
+            .announcement-header p {
+                font-size: 13px;
+            }
+
+            .announcement-bottom {
+                margin-top: 25px;
+            }
+
+            .back-link {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">♻</span>
+            <span>Eco<span class="green">Poblacion</span></span>
+        </a>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="announcement-container">
+
+        <!-- PAGE HEADING -->
+        <section class="announcement-header">
+            <span class="heading-label">COMMUNITY UPDATES</span>
+            <h1>Community Announcements</h1>
+            <p>Stay informed about the latest news, important notices, and updates from EcoPoblacion.</p>
+        </section>
+
+        <!-- ANNOUNCEMENTS LOADED FROM DATABASE -->
+        <div id="announcementList">
+            <div class="empty-message">
+                Loading announcements...
+            </div>
+        </div>
+
+        <!-- BACK BUTTON AT BOTTOM RIGHT -->
+        <div class="announcement-bottom">
+            <a href="../resident/dashboard.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="../index.html" class="footer-logo">♻ EcoPoblacion</a>
+        <p>Working together for a cleaner and greener community.</p>
+    </footer>
+
+    <script>
+        async function loadAnnouncements() {
+            const announcementList = document.getElementById("announcementList");
+
+            try {
+                // Published announcements are available to visitors without logging in.
+                const response = await fetch("../php/announcements.php");
+                const result = await response.json();
+
+                if (!result.success) {
+                    announcementList.innerHTML =
+                        "<p class='empty-message'>Unable to load announcements.</p>";
+                    return;
+                }
+
+                if (result.announcements.length === 0) {
+                    announcementList.innerHTML = `
+                        <div class="empty-message">
+                            <h3>No announcements yet</h3>
+                            <p>New community announcements will appear here.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                announcementList.innerHTML = "";
+
+                result.announcements.forEach(announcement => {
+                    const card = document.createElement("article");
+                    card.className = "announcement-card";
+
+                    const title = document.createElement("h2");
+                    title.textContent = announcement.title;
+
+                    const date = document.createElement("div");
+                    date.className = "announcement-date";
+                    date.textContent = "📅 Published: " +
+                        (announcement.published_at || announcement.created_at || "Date unavailable");
+
+                    const content = document.createElement("p");
+                    content.className = "announcement-content";
+                    content.textContent = announcement.content;
+
+                    card.appendChild(title);
+                    card.appendChild(date);
+                    card.appendChild(content);
+
+                    announcementList.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Announcement loading error:", error);
+                announcementList.innerHTML =
+                    "<p class='empty-message'>Something went wrong while loading announcements.</p>";
+            }
+        }
+
+        loadAnnouncements();
+    </script>
+
+</body>
+</html>
