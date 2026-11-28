@@ -27,4 +27,5 @@ database/
 .DS_Store
 Thumbs.db
 
-.env
+# User-uploaded files (stored separately)
+uploads/
